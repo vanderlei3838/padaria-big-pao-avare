@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Big Pão — Padaria e Mercearia · Avaré</title>
+<meta name="description" content="Padaria Big Pão, sua melhor opção. Pães quentinhos, doces, bolos por encomenda, cestas, mercearia e cardápio de Natal no Jardim Tropical, Avaré. Encomendas pelo WhatsApp com retirada agendada.">
+<meta name="theme-color" content="#2a1508">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--marrom:#2a1508;--marrom2:#3d2010;--bege:#f7ead2;--bege2:#fff8ec;--vermelho:#d81e1e;--vermelho2:#a80f0f;--dourado:#e8b64c;--dourado2:#c98f1f;--texto:#3a2110;--suave:#7a5a3a}
+html{font-size:17px}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#1d0e04,#2a1508 30%,#3d2010);color:var(--bege);min-height:100vh;padding-bottom:96px}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font:inherit;width:100%;padding:13px 14px;border-radius:14px;border:2px solid #e3cda3;background:#fffdf7;color:var(--texto);font-size:1rem}
+label{display:block;font-weight:700;color:var(--texto);margin:14px 0 6px;font-size:.95rem}
+.wrap{max-width:560px;margin:0 auto;padding:0 14px}
+.banner{background:linear-gradient(90deg,var(--vermelho2),var(--vermelho),var(--vermelho2));color:#fff;text-align:center;font-weight:800;padding:10px 14px;font-size:.92rem;line-height:1.35;position:sticky;top:0;z-index:40;box-shadow:0 4px 18px rgba(0,0,0,.45)}
+.banner small{display:block;font-weight:600;opacity:.92;font-size:.8rem}
+.hero{text-align:center;padding:26px 10px 8px;position:relative}
+.hero .trigo{font-size:0}
+.logo-nome{font-family:Georgia,"Times New Roman",serif;font-size:3.4rem;font-weight:900;letter-spacing:.5px;color:var(--vermelho);-webkit-text-stroke:2px #fff;text-shadow:0 3px 0 #fff,0 6px 22px rgba(0,0,0,.65);line-height:1.05}
+.logo-sub{color:var(--dourado);font-family:Georgia,serif;font-size:1.25rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-top:2px}
+.bordao{margin-top:10px;font-size:1.08rem;color:var(--bege);font-weight:600}
+.bordao b{color:var(--dourado)}
+.aberto{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:rgba(247,234,210,.12);border:1.5px solid var(--dourado);color:var(--bege);border-radius:999px;padding:7px 16px;font-weight:700;font-size:.92rem}
+.ponto{width:11px;height:11px;border-radius:50%;background:#37d67a;box-shadow:0 0 10px #37d67a}
+.ponto.fechado{background:#ff5252;box-shadow:0 0 10px #ff5252}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px;border-radius:18px;font-weight:800;font-size:1.05rem;text-decoration:none;transition:transform .12s}
+.btn:active{transform:scale(.98)}
+.btn-ouro{background:linear-gradient(180deg,#f6cf7a,var(--dourado) 55%,var(--dourado2));color:#3a2110;box-shadow:0 8px 24px rgba(232,182,76,.35),inset 0 1px 0 #fff8}
+.btn-vermelho{background:linear-gradient(180deg,#f04444,var(--vermelho) 55%,var(--vermelho2));color:#fff;box-shadow:0 8px 24px rgba(216,30,30,.35)}
+.btn-claro{background:var(--bege2);color:var(--texto);border:2px solid #e3cda3}
+.btn svg{width:24px;height:24px;flex:none}
+.acoes{display:grid;gap:12px;margin:20px 0 6px}
+h2.titulo{font-family:Georgia,serif;color:var(--dourado);font-size:1.45rem;margin:26px 2px 12px;display:flex;align-items:center;gap:10px}
+h2.titulo svg{width:28px;height:28px}
+.card{background:linear-gradient(180deg,var(--bege2),var(--bege));color:var(--texto);border-radius:22px;padding:18px;box-shadow:0 12px 30px rgba(0,0,0,.4);border:1.5px solid #e8d3ab;margin-bottom:14px}
+.card h3{font-size:1.12rem;margin-bottom:6px}
+.card p{color:var(--suave);line-height:1.45}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cat{background:linear-gradient(180deg,var(--bege2),var(--bege));color:var(--texto);border-radius:20px;padding:18px 12px;text-align:center;font-weight:800;box-shadow:0 10px 24px rgba(0,0,0,.35);border:1.5px solid #e8d3ab}
+.cat .icone{width:64px;height:64px;margin:0 auto 10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#5a3418,#2a1508);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 2px var(--dourado),0 6px 14px rgba(0,0,0,.35)}
+.cat .icone svg{width:38px;height:38px}
+.cat small{display:block;color:var(--suave);font-weight:600;margin-top:3px;font-size:.82rem}
+.destaque{display:flex;gap:14px;align-items:center}
+.destaque .icone{width:58px;height:58px;flex:none;border-radius:18px;background:radial-gradient(circle at 35% 30%,#5a3418,#2a1508);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 2px var(--dourado)}
+.destaque .icone svg{width:36px;height:36px}
+.selo{display:inline-block;background:var(--vermelho);color:#fff;font-weight:800;font-size:.75rem;border-radius:999px;padding:3px 10px;letter-spacing:.4px;text-transform:uppercase}
+.selo.ouro{background:linear-gradient(180deg,#f6cf7a,var(--dourado2));color:#3a2110}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:10px 16px;border-radius:999px;background:rgba(247,234,210,.12);border:1.5px solid rgba(232,182,76,.55);color:var(--bege);font-weight:700}
+.chip.ativo{background:linear-gradient(180deg,#f6cf7a,var(--dourado2));color:#3a2110;border-color:transparent}
+.busca{position:relative;margin:6px 0 12px}
+.busca input{padding-left:48px;border-radius:999px}
+.busca svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:22px;height:22px}
+.item{display:flex;gap:14px;align-items:center}
+.item .icone{width:56px;height:56px;flex:none;border-radius:18px;background:radial-gradient(circle at 35% 30%,#5a3418,#2a1508);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 2px var(--dourado)}
+.item .icone svg{width:34px;height:34px}
+.item .info{flex:1;min-width:0}
+.item h3{font-size:1.05rem}
+.item p{font-size:.9rem}
+.preco{font-weight:900;color:var(--vermelho2);font-size:1.05rem;margin-top:3px}
+.preco.consultar{color:var(--dourado2);font-size:.9rem;font-weight:800}
+.qtd{display:flex;align-items:center;gap:8px;flex:none}
+.qtd button{width:40px;height:40px;border-radius:50%;font-size:1.3rem;font-weight:900;display:flex;align-items:center;justify-content:center}
+.qtd .mais{background:linear-gradient(180deg,#f04444,var(--vermelho2));color:#fff;box-shadow:0 5px 14px rgba(216,30,30,.4)}
+.qtd .menos{background:#efe0c2;color:var(--texto);border:2px solid #e3cda3}
+.qtd b{min-width:22px;text-align:center;font-size:1.1rem}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(29,14,4,.96);backdrop-filter:blur(8px);border-top:2px solid rgba(232,182,76,.5);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+.nav-in{max-width:560px;margin:0 auto;display:flex;justify-content:space-around}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:2px;color:#d9c49a;font-weight:700;font-size:.78rem;padding:6px 10px;border-radius:14px;position:relative}
+.nav button svg{width:26px;height:26px}
+.nav button.ativo{color:var(--dourado);background:rgba(232,182,76,.14)}
+.nav .badge{position:absolute;top:0;right:2px;background:var(--vermelho);color:#fff;font-size:.7rem;font-weight:900;border-radius:999px;min-width:20px;height:20px;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.linha{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1.5px dashed #e3cda3}
+.linha:last-child{border-bottom:none}
+.total{font-size:1.15rem;font-weight:900}
+.vazio{text-align:center;padding:28px 16px;color:var(--suave)}
+.vazio svg{width:54px;height:54px;margin-bottom:10px;opacity:.85}
+.modal-fundo{position:fixed;inset:0;background:rgba(20,9,2,.78);z-index:80;display:flex;align-items:flex-end;justify-content:center}
+.modal{background:linear-gradient(180deg,var(--bege2),var(--bege));color:var(--texto);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:26px 26px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -14px 44px rgba(0,0,0,.5)}
+.modal h3{font-family:Georgia,serif;font-size:1.3rem;margin-bottom:10px;color:var(--marrom2)}
+.msg{background:#e7f6e9;border:1.5px solid #b7dfc0;border-radius:16px;padding:14px;white-space:pre-wrap;line-height:1.5;font-size:.98rem;color:#23402a}
+.pin-teclas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.pin-teclas button{background:#fffdf7;border:2px solid #e3cda3;border-radius:16px;padding:16px;font-size:1.35rem;font-weight:900;color:var(--texto)}
+.pin-pontos{text-align:center;font-size:2rem;letter-spacing:14px;color:var(--vermelho2);min-height:44px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kpi{background:linear-gradient(180deg,var(--bege2),var(--bege));color:var(--texto);border-radius:20px;padding:16px;border:1.5px solid #e8d3ab;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.kpi small{color:var(--suave);font-weight:700;display:block}
+.kpi b{font-size:1.45rem;color:var(--vermelho2)}
+.status{font-weight:800;font-size:.82rem;border-radius:999px;padding:4px 11px;background:#efe0c2;color:var(--texto);display:inline-block}
+.mini{padding:9px 14px;border-radius:12px;font-weight:800;font-size:.9rem}
+.mini.ouro{background:linear-gradient(180deg,#f6cf7a,var(--dourado2));color:#3a2110}
+.mini.vermelho{background:var(--vermelho);color:#fff}
+.mini.claro{background:#efe0c2;color:var(--texto)}
+.flex{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.espaco{flex:1}
+.aviso{background:#fff3d6;border:1.5px solid var(--dourado);color:#6b4a08;border-radius:16px;padding:13px 15px;line-height:1.45;font-weight:600;margin-bottom:14px}
+.rodape{text-align:center;color:#d9c49a;padding:26px 14px 6px;line-height:1.6;font-size:.92rem}
+.rodape a{color:var(--dourado);font-weight:800}
+.dona-link{display:block;margin:18px auto 0;color:#d9c49a;font-weight:700;text-decoration:underline;font-size:.95rem;padding:10px}
+select.status-sel{width:auto;padding:8px 10px;border-radius:12px;font-weight:700}
+.barra{height:14px;background:#efe0c2;border-radius:999px;overflow:hidden;margin:6px 0 12px}
+.barra i{display:block;height:100%;background:linear-gradient(90deg,var(--dourado),var(--vermelho));border-radius:999px}
+@media(max-width:380px){.logo-nome{font-size:2.7rem}.grade{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="banner">Amostra para aprovação<small>Versão de demonstração: os dados não ficam salvos e o envio mostra só a prévia da mensagem. Liberação completa após o fechamento.</small></div>
+<div id="app" class="wrap"></div>
+<nav class="nav"><div class="nav-in" id="nav"></div></nav>
+<div id="modal"></div>
+<script>
+"use strict";
+/* ===== Big Pão — Padaria e Mercearia (amostra travada) ===== */
+const LOJA={nome:"Big Pão",sub:"Padaria e Mercearia",whats:"5514996874016",whatsFmt:"(14) 99687-4016",
+ endereco:"Rua Alaíde Cláudio, Jardim Tropical, Avaré/SP",insta:"@padaria_bigpao10",
+ instaUrl:"https://www.instagram.com/padaria_bigpao10/"};
+const reais=v=>"R$ "+v.toFixed(2).replace(".",",");
+
+/* Ícones desenhados (SVG colorido) */
+const I={
+ pao:'<svg viewBox="0 0 48 48"><path d="M6 30c0-9 8-16 18-16s18 7 18 16c0 3-2 5-5 5H11c-3 0-5-2-5-5z" fill="#e8a33d"/><path d="M6 30c0-9 8-16 18-16 4 0 8 1 11 3-8 1-16 6-20 13H11c-3 0-5-2-5-5z" fill="#f6c15c"/><path d="M16 22l4 4M24 20l4 4M32 22l4 4" stroke="#fff3d6" stroke-width="3" stroke-linecap="round"/><rect x="9" y="35" width="30" height="5" rx="2.5" fill="#c97b1e"/></svg>',
+ trigo:'<svg viewBox="0 0 48 48"><path d="M24 44V20" stroke="#e8b64c" stroke-width="3" stroke-linecap="round"/><path d="M24 22c-6 0-10-4-10-11 6 0 10 4 10 11zM24 22c6 0 10-4 10-11-6 0-10 4-10 11zM24 32c-6 0-10-4-10-11 6 0 10 4 10 11zM24 32c6 0 10-4 10-11-6 0-10 4-10 11z" fill="#f6c15c"/><path d="M24 20c-2-5-1-10 0-14 1 4 2 9 0 14z" fill="#e8a33d"/></svg>',
+ pizza:'<svg viewBox="0 0 48 48"><path d="M6 12h36L24 42z" fill="#f6c15c"/><path d="M6 12h36l-3 6H9z" fill="#e8a33d"/><circle cx="18" cy="22" r="4" fill="#d81e1e"/><circle cx="29" cy="24" r="4" fill="#d81e1e"/><circle cx="23" cy="31" r="3.4" fill="#d81e1e"/><path d="M14 27l3-2M31 18l3 2" stroke="#3f9e4d" stroke-width="3" stroke-linecap="round"/></svg>',
+ doce:'<svg viewBox="0 0 48 48"><circle cx="24" cy="26" r="15" fill="#e8a33d"/><path d="M11 22c3-6 9-9 13-9s10 3 13 9c-4 3-7 1-9 4-2 2-6 2-8 0-2-3-5-1-9-4z" fill="#8a4b1d"/><circle cx="24" cy="26" r="5" fill="#2a1508"/><circle cx="17" cy="18" r="1.8" fill="#fff"/><circle cx="30" cy="17" r="1.8" fill="#f6c15c"/><circle cx="34" cy="24" r="1.8" fill="#fff"/></svg>',
+ bolo:'<svg viewBox="0 0 48 48"><rect x="7" y="26" width="34" height="14" rx="3" fill="#8a4b1d"/><path d="M7 29c4 4 7-2 11 1s7-2 11 1 8-3 12-1v-5H7z" fill="#fff3d6"/><rect x="13" y="15" width="22" height="11" rx="3" fill="#d81e1e"/><circle cx="24" cy="11" r="4.5" fill="#d81e1e"/><path d="M24 7c1-3 4-4 6-4" stroke="#3f9e4d" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>',
+ cesta:'<svg viewBox="0 0 48 48"><path d="M10 22h28l-3 18H13z" fill="#c97b1e"/><path d="M10 22h28l-1 6H11z" fill="#e8a33d"/><path d="M15 22c0-8 4-13 9-13s9 5 9 13" fill="none" stroke="#e8b64c" stroke-width="3.4"/><path d="M17 30v7M24 30v7M31 30v7" stroke="#8a4b1d" stroke-width="3" stroke-linecap="round"/><circle cx="17" cy="19" r="4" fill="#d81e1e"/><circle cx="31" cy="19" r="4" fill="#f6c15c"/></svg>',
+ mercearia:'<svg viewBox="0 0 48 48"><path d="M6 10h6l4 24h22l4-18H14" fill="none" stroke="#e8b64c" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="40" r="3.6" fill="#d81e1e"/><circle cx="34" cy="40" r="3.6" fill="#d81e1e"/><rect x="20" y="8" width="7" height="12" rx="1.6" fill="#3f9e4d"/><rect x="29" y="11" width="6" height="9" rx="1.6" fill="#f6c15c"/></svg>',
+ natal:'<svg viewBox="0 0 48 48"><path d="M24 4l9 14h-5l8 12H12l8-12h-5z" fill="#2e7d46"/><rect x="21" y="30" width="6" height="7" fill="#8a4b1d"/><circle cx="19" cy="22" r="2.6" fill="#d81e1e"/><circle cx="29" cy="26" r="2.6" fill="#f6c15c"/><circle cx="24" cy="15" r="2.6" fill="#f6c15c"/><path d="M14 40h20" stroke="#e8b64c" stroke-width="3" stroke-linecap="round"/></svg>',
+ casa:'<svg viewBox="0 0 48 48"><path d="M8 22L24 8l16 14v18H29V29H19v11H8z" fill="#e8b64c"/><path d="M8 22L24 8l16 14-3 3L24 13 11 25z" fill="#d81e1e"/></svg>',
+ livro:'<svg viewBox="0 0 48 48"><path d="M10 8h24a4 4 0 014 4v28H14a4 4 0 01-4-4z" fill="#f7ead2"/><path d="M10 8v28a4 4 0 004 4" fill="none" stroke="#e8b64c" stroke-width="3"/><path d="M17 16h14M17 23h14M17 30h9" stroke="#d81e1e" stroke-width="3" stroke-linecap="round"/></svg>',
+ sacola:'<svg viewBox="0 0 48 48"><path d="M10 16h28l-2 26H12z" fill="#d81e1e"/><path d="M17 16v-3a7 7 0 0114 0v3" fill="none" stroke="#f6c15c" stroke-width="3.6"/><path d="M17 27h14M17 33h9" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>',
+ relogio:'<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="#f7ead2"/><circle cx="24" cy="24" r="18" fill="none" stroke="#e8b64c" stroke-width="3.4"/><path d="M24 14v10l7 5" fill="none" stroke="#d81e1e" stroke-width="3.6" stroke-linecap="round"/></svg>',
+ pin:'<svg viewBox="0 0 48 48"><path d="M24 44S10 31 10 19a14 14 0 0128 0c0 12-14 25-14 25z" fill="#d81e1e"/><circle cx="24" cy="19" r="6" fill="#f7ead2"/></svg>',
+ whats:'<svg viewBox="0 0 48 48"><path d="M24 5a18 18 0 00-15 27L6 43l11-3A18 18 0 1024 5z" fill="#25c05e"/><path d="M17 15c0 9 7 16 16 16l2-5-6-3-3 3c-3-1-5-3-6-6l3-3-3-6z" fill="#fff"/></svg>',
+ insta:'<svg viewBox="0 0 48 48"><rect x="7" y="7" width="34" height="34" rx="10" fill="#c13584"/><circle cx="24" cy="24" r="8" fill="none" stroke="#fff" stroke-width="3.4"/><circle cx="35" cy="13" r="2.6" fill="#fff"/></svg>',
+ estrela:'<svg viewBox="0 0 48 48"><path d="M24 5l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z" fill="#f6c15c" stroke="#c98f1f" stroke-width="2"/></svg>',
+ busca:'<svg viewBox="0 0 48 48"><circle cx="21" cy="21" r="12" fill="none" stroke="#c98f1f" stroke-width="4"/><path d="M30 30l11 11" stroke="#d81e1e" stroke-width="4.4" stroke-linecap="round"/></svg>',
+ cadeado:'<svg viewBox="0 0 48 48"><rect x="10" y="21" width="28" height="20" rx="4" fill="#e8b64c"/><path d="M16 21v-5a8 8 0 0116 0v5" fill="none" stroke="#f6c15c" stroke-width="4"/><circle cx="24" cy="30" r="3.6" fill="#2a1508"/><path d="M24 32v4" stroke="#2a1508" stroke-width="3" stroke-linecap="round"/></svg>',
+ grafico:'<svg viewBox="0 0 48 48"><path d="M8 40h34" stroke="#e8b64c" stroke-width="3.4" stroke-linecap="round"/><rect x="12" y="26" width="7" height="13" rx="2" fill="#d81e1e"/><rect x="23" y="18" width="7" height="21" rx="2" fill="#f6c15c"/><rect x="34" y="10" width="7" height="29" rx="2" fill="#3f9e4d"/></svg>',
+ caixa:'<svg viewBox="0 0 48 48"><path d="M7 16l17-8 17 8v18L24 42 7 34z" fill="#c97b1e"/><path d="M7 16l17 8 17-8M24 24v18" fill="none" stroke="#8a4b1d" stroke-width="3"/><path d="M15 12l17 8" stroke="#f6c15c" stroke-width="3"/></svg>',
+ pessoas:'<svg viewBox="0 0 48 48"><circle cx="18" cy="17" r="7" fill="#f6c15c"/><path d="M5 41c1-8 6-12 13-12s12 4 13 12z" fill="#d81e1e"/><circle cx="34" cy="19" r="5.4" fill="#e8a33d"/><path d="M31 29c6 0 10 4 11 12H32c-1-5-1-9-1-12z" fill="#8a4b1d"/></svg>',
+ dinheiro:'<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="#f6c15c" stroke="#c98f1f" stroke-width="3"/><text x="24" y="32" text-anchor="middle" font-size="21" font-weight="900" fill="#8a5a08" font-family="Georgia,serif">R$</text></svg>',
+ engrenagem:'<svg viewBox="0 0 48 48"><path d="M24 6l3 6 7-2 1 7 7 2-3 6 5 5-6 4 1 7-7-1-4 6-5-5-7 2-1-7-7-2 3-6-5-5 6-4-1-7 7 1z" fill="#e8b64c"/><circle cx="24" cy="24" r="7" fill="#2a1508"/></svg>',
+ baixar:'<svg viewBox="0 0 48 48"><path d="M24 6v24M14 21l10 10 10-10" fill="none" stroke="#3a2110" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 40h32" stroke="#3a2110" stroke-width="4.4" stroke-linecap="round"/></svg>',
+ check:'<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="#2e9e57"/><path d="M15 25l6 6 12-13" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ presente:'<svg viewBox="0 0 48 48"><rect x="8" y="19" width="32" height="8" rx="2" fill="#d81e1e"/><rect x="11" y="27" width="26" height="15" rx="2" fill="#a80f0f"/><path d="M24 19v23" stroke="#f6c15c" stroke-width="4"/><path d="M24 19c-7 0-10-3-9-7 1-5 8-4 9 7zm0 0c7 0 10-3 9-7-1-5-8-4-9 7z" fill="#f6c15c"/></svg>'
+};
+const ic=n=>I[n]||I.pao;
+
+/* Cardápio real (pesquisa 18/12/2026). preco:null = consultar no WhatsApp */
+const CATS=[
+ {id:"paes",nome:"Pães",icone:"pao",desc:"Quentinhos o dia todo"},
+ {id:"salgados",nome:"Salgados e Pizza",icone:"pizza",desc:"Pizza fresquinha na sexta"},
+ {id:"doces",nome:"Doces",icone:"doce",desc:"Sonhos, donuts e mais"},
+ {id:"bolos",nome:"Bolos e Tortas",icone:"bolo",desc:"Por encomenda e fatia"},
+ {id:"cestas",nome:"Cestas e Presentes",icone:"cesta",desc:"Para presentear"},
+ {id:"mercearia",nome:"Mercearia",icone:"mercearia",desc:"Tudo em um só lugar"},
+ {id:"natal",nome:"Cardápio de Natal",icone:"natal",desc:"Sobremesas com preço"}
+];
+const P=(id,cat,nome,desc,preco,icone,tag)=>({id,cat,nome,desc,preco,icone:icone||"pao",tag:tag||""});
+const CATALOGO=[
+ P("pao-frances","paes","Pão francês","Sai quentinho toda hora, o queridinho do café da manhã.",null,"pao","Toda hora"),
+ P("pao-sovado","paes","Pão sovado","Macio e fofinho, perfeito para o café da tarde.",null),
+ P("pao-caseiro","paes","Pão caseiro","Receita da casa, feito de coração.",null),
+ P("bisnaguinha","paes","Bisnaguinha","Para o lanche das crianças e da família.",null),
+ P("caseirinho","paes","Caseirinho","Pãozinho caseiro em tamanho ideal.",null),
+ P("pao-queijo","paes","Pão de queijo","Quentinho, combina com um café passado na hora.",null),
+ P("enroladinho","salgados","Enroladinho de frios","Salgado da casa, ótimo para o lanche.",null,"pizza"),
+ P("pizza-sexta","salgados","Pizza fresquinha de sexta","Tradição da casa toda sexta-feira, fatia ou inteira para levar. Sabores: consultar no WhatsApp.",null,"pizza","Sexta-feira"),
+ P("sonho-creme","doces","Sonho de creme","Clássico da padaria, recheio generoso.",null,"doce"),
+ P("sonho-choco","doces","Sonho de chocolate","Para quem ama chocolate.",null,"doce"),
+ P("mini-sonho","doces","Mini sonho","Versão pequenininha do sonho.",null,"doce"),
+ P("bomba","doces","Bomba de chocolate","Recheada e coberta de chocolate.",null,"doce"),
+ P("carolina","doces","Carolina","Doce fino da vitrine.",null,"doce"),
+ P("donuts","doces","Donuts","Coloridos e macios.",null,"doce"),
+ P("mini-donuts","doces","Mini donuts","Preço publicado pela padaria, por unidade.",4.50,"doce"),
+ P("cookies","doces","Cookies recheados","Crocantes por fora, recheio por dentro.",null,"doce"),
+ P("rosca","doces","Rosca com creme","Rosca macia com creme.",null,"doce"),
+ P("pote-kitkat","doces","Bolo no pote Kit Kat","Sobremesa no pote sabor Kit Kat.",null,"bolo"),
+ P("pote-branca","doces","Bolo no pote Branca de Neve","Brigadeiro branco, coco e morango.",null,"bolo"),
+ P("pudim","doces","Pudim de leite condensado","O pudim clássico, cremoso.",null,"doce"),
+ P("brig-morango","doces","Brigadeiro com morango","Combinação que todo mundo ama.",null,"doce"),
+ P("morango-amor","doces","Morango do amor","Somente por encomenda, produção limitada.",null,"doce","Encomenda"),
+ P("bolo-chocolate","bolos","Bolo recheado de chocolate","Por encomenda para festas, também em fatia.",null,"bolo"),
+ P("bolo-morango","bolos","Bolo recheado de morango","Por encomenda para festas, também em fatia.",null,"bolo"),
+ P("bolo-limao","bolos","Bolo de limão / mousse de limão","Por encomenda, fresquinho e leve.",null,"bolo"),
+ P("bolo-prestigio","bolos","Bolo prestígio","Chocolate com coco, por encomenda.",null,"bolo"),
+ P("caseiro-churros","bolos","Bolo caseiro de churros","Com doce de leite.",null,"bolo"),
+ P("caseiro-cenoura","bolos","Bolo caseiro de cenoura","Com brigadeiro por cima.",null,"bolo"),
+ P("caseiro-choco","bolos","Bolo caseiro de chocolate","Fofinho, com calda.",null,"bolo"),
+ P("torta-maracuja","bolos","Torta de maracujá","Azedinho na medida certa.",null,"bolo"),
+ P("torta-banana","bolos","Torta de banana","Receita caseira da padaria.",null,"bolo"),
+ P("cestas","cestas","Cestas exclusivas para presente","Cestas prontas para retirar e presentear quem você ama. Monte a sua pelo WhatsApp.",null,"cesta","Pronta entrega*"),
+ P("merc-alimentos","mercearia","Alimentos","Arroz, feijão, óleo, leite, macarrão, café, molho de tomate, farofa, maionese, caldo e muito mais.",null,"mercearia"),
+ P("merc-bebidas","mercearia","Bebidas","Bebidas geladas e para a despensa.",null,"mercearia"),
+ P("merc-higiene","mercearia","Higiene e limpeza","Papel higiênico, produtos de limpeza e cuidados do dia a dia.",null,"mercearia"),
+ P("merc-doces","mercearia","Doces e chocolates","Chocolates e guloseimas para a família.",null,"doce"),
+ P("natal-manjar-p","natal","Manjar pequeno","Sobremesa de Natal por encomenda.",45,"natal"),
+ P("natal-manjar-g","natal","Manjar grande","Sobremesa de Natal por encomenda.",90,"natal"),
+ P("natal-pao-mel-p","natal","Pão de mel","Sobremesa de Natal por encomenda.",70,"natal"),
+ P("natal-pao-mel-g","natal","Pão de mel grande","Sobremesa de Natal por encomenda.",100,"natal"),
+ P("natal-bombom-uva","natal","Bombom de uva","Sobremesa de Natal por encomenda.",100,"natal"),
+ P("natal-gelatina","natal","Gelatina mosaico","Colorida e refrescante, por encomenda.",60,"natal"),
+ P("natal-mousse","natal","Mousse (maracujá, morango, limão ou chocolate)","Preço varia por sabor, de R$ 60 a R$ 65. Confirmar no WhatsApp.",60,"natal"),
+ P("natal-tortinhas","natal","Tortinhas","Sobremesa de Natal por encomenda.",35,"natal"),
+ P("natal-pudim-p","natal","Pudim pequeno","Sobremesa de Natal por encomenda.",45,"natal"),
+ P("natal-pudim-g","natal","Pudim grande","Sobremesa de Natal por encomenda.",100,"natal"),
+ P("natal-panetone","natal","Panetone de frutas e chocotone","Clássicos do Natal na Big Pão. Preço: consultar no WhatsApp.",null,"natal")
+];
+
+/* Estado (amostra: nada persiste) */
+function estadoInicial(){return{
+ produtos:JSON.parse(JSON.stringify(CATALOGO)),
+ encomendas:[
+  {id:1,cliente:"Exemplo: Maria Silva",fone:"(14) 90000-0000",itens:"1x Bolo recheado de morango",retirada:"Sábado, 10h",status:"Nova",valor:null,exemplo:true},
+  {id:2,cliente:"Exemplo: João Santos",fone:"(14) 90000-0000",itens:"1x Pudim grande (Natal)",retirada:"24/12, 12h",status:"Sinal recebido",valor:100,exemplo:true}],
+ clientes:[
+  {id:1,nome:"Exemplo: Maria Silva",fone:"(14) 90000-0000",obs:"Encomenda bolo todo mês",exemplo:true},
+  {id:2,nome:"Exemplo: João Santos",fone:"(14) 90000-0000",obs:"Cliente da mercearia",exemplo:true}],
+ estoque:[
+  {id:1,item:"Exemplo: Farinha de trigo (kg)",qtd:40,min:15,exemplo:true},
+  {id:2,item:"Exemplo: Leite condensado (lata)",qtd:8,min:12,exemplo:true},
+  {id:3,item:"Exemplo: Chocolate (kg)",qtd:12,min:5,exemplo:true}],
+ financeiro:[
+  {id:1,tipo:"entrada",desc:"Exemplo: sinal encomenda Natal",valor:50,exemplo:true},
+  {id:2,tipo:"saida",desc:"Exemplo: compra de farinha",valor:120,exemplo:true},
+  {id:3,tipo:"entrada",desc:"Exemplo: vendas do balcão",valor:340,exemplo:true}],
+ pin:"1234",exemplos:true};}
+let DB=estadoInicial();
+function salvar(){/* AMOSTRA TRAVADA: dados não persistem até a venda fechar */}
+let tela="inicio",catAtiva="todas",busca="",carrinho={},dona=false,pinDigitado="";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function abertoAgora(d){d=d||new Date();const dia=d.getDay(),h=d.getHours()+d.getMinutes()/60;
+ if(dia===0)return h>=7&&h<15; return h>=6&&h<22;}
+function qtdCarrinho(){return Object.values(carrinho).reduce((a,b)=>a+b,0);}
+function itensCarrinho(){return Object.entries(carrinho).filter(([,q])=>q>0)
+ .map(([id,q])=>({p:DB.produtos.find(x=>x.id===id),q})).filter(x=>x.p);}
+function totalConhecido(){return itensCarrinho().reduce((s,{p,q})=>s+(p.preco?p.preco*q:0),0);}
+function temSemPreco(){return itensCarrinho().some(({p})=>!p.preco);}
+function montarMensagem(f){const its=itensCarrinho();
+ let m="Olá, Big Pão! Quero fazer uma encomenda pelo aplicativo:\n\n";
+ its.forEach(({p,q})=>{m+="• "+q+"x "+p.nome+(p.preco?" — "+reais(p.preco*q):" — preço a consultar")+"\n";});
+ const t=totalConhecido();
+ if(t>0)m+="\nTotal dos itens com preço: "+reais(t)+"\nSinal de 50%: "+reais(t/2)+" (restante na retirada)";
+ if(temSemPreco())m+="\nItens sem preço no app: pode me passar os valores?";
+ m+="\n\nNome: "+(f.nome||"")+"\nTelefone: "+(f.fone||"");
+ m+="\nRetirada: "+(f.data||"a combinar")+(f.hora?" às "+f.hora:"")+" (retirada no local, sem entrega)";
+ if(f.obs)m+="\nObservação: "+f.obs;
+ return m;}
+
+let instalarEvento=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();instalarEvento=e;});
+function instalar(){if(instalarEvento){instalarEvento.prompt();}
+ else abrirModal("<h3>Instalar amostra</h3><p style='line-height:1.55'>No celular, toque no menu do navegador (⋮) e escolha <b>Adicionar à tela inicial</b>. O ícone da Big Pão fica na tela do aparelho, igual a um aplicativo.</p><div style='height:14px'></div><button class='btn btn-ouro' onclick='fecharModal()'>Entendi</button>");}
+function abrirModal(html){$("#modal").innerHTML='<div class="modal-fundo" onclick="if(event.target===this)fecharModal()"><div class="modal">'+html+"</div></div>";}
+function fecharModal(){$("#modal").innerHTML="";}
+function previaWhats(msg,titulo){abrirModal("<h3>"+esc(titulo||"Prévia da mensagem")+"</h3>"+
+ "<p style='margin-bottom:12px;line-height:1.5'>Na versão completa, esta mensagem abre pronta no WhatsApp da padaria <b>"+LOJA.whatsFmt+"</b>. Na amostra, é só a prévia:</p>"+
+ '<div class="msg">'+esc(msg)+"</div><div style='height:14px'></div>"+
+ "<button class='btn btn-ouro' onclick='fecharModal()'>Fechar prévia</button>");}
+function falarWhats(assunto){previaWhats("Olá, Big Pão! "+assunto,"Falar com a padaria");}
+
+function itemHTML(p){const q=carrinho[p.id]||0;
+ return '<div class="card item"><div class="icone">'+ic(p.icone)+'</div><div class="info">'+
+ (p.tag?'<span class="selo ouro">'+esc(p.tag)+"</span>":"")+
+ "<h3>"+esc(p.nome)+"</h3><p>"+esc(p.desc)+"</p>"+
+ (p.preco?'<div class="preco">'+reais(p.preco)+"</div>":'<div class="preco consultar">Consultar no WhatsApp</div>')+
+ '</div><div class="qtd">'+(q>0?'<button class="menos" aria-label="tirar" onclick="mudarQtd(\''+p.id+'\',-1)">−</button><b>'+q+"</b>":"")+
+ '<button class="mais" aria-label="adicionar" onclick="mudarQtd(\''+p.id+'\',1)">+</button></div></div>';}
+function mudarQtd(id,d){carrinho[id]=Math.max(0,(carrinho[id]||0)+d);if(!carrinho[id])delete carrinho[id];render();}
+
+function telaInicio(){const aberto=abertoAgora();
+ const destaques=["pao-frances","pizza-sexta","pote-kitkat","cestas"].map(id=>DB.produtos.find(p=>p.id===id)).filter(Boolean);
+ return '<header class="hero"><div class="logo-nome">Big Pão</div><div class="logo-sub">Padaria e Mercearia</div>'+
+ '<p class="bordao">Padaria Big Pão, <b>sua melhor opção</b>.<br>Sabor que acolhe, feito de coração.</p>'+
+ '<div class="aberto"><span class="ponto'+(aberto?"":" fechado")+'"></span>'+(aberto?"Aberto agora":"Fechado agora")+" · Seg–Sáb 6h–22h · Dom/Feriado 7h–15h</div></header>"+
+ '<div class="acoes"><button class="btn btn-ouro" onclick="instalar()">'+ic("baixar")+"Instalar amostra</button>"+
+ '<button class="btn btn-vermelho" onclick="ir(\'cardapio\')">'+ic("livro")+"Ver cardápio e encomendar</button>"+
+ '<button class="btn btn-claro" onclick="falarWhats(\'Quero fazer uma encomenda.\')">'+ic("whats")+"WhatsApp "+LOJA.whatsFmt+"</button></div>"+
+ '<h2 class="titulo">'+ic("trigo")+"Nossas categorias</h2>"+
+ '<div class="grade">'+CATS.map(c=>'<button class="cat" onclick="abrirCat(\''+c.id+'\')"><span class="icone">'+ic(c.icone)+"</span>"+esc(c.nome)+"<small>"+esc(c.desc)+"</small></button>").join("")+"</div>"+
+ '<h2 class="titulo">'+ic("estrela")+"Queridinhos da casa</h2>"+
+ destaques.map(p=>'<div class="card destaque"><div class="icone">'+ic(p.icone)+'</div><div class="info" style="flex:1">'+(p.tag?'<span class="selo">'+esc(p.tag)+"</span>":"")+"<h3>"+esc(p.nome)+"</h3><p>"+esc(p.desc)+"</p></div>"+
+ '<button class="mini vermelho" onclick="mudarQtd(\''+p.id+'\',1);ir(\'encomenda\')">Pedir</button></div>').join("")+
+ '<div class="card"><h3>'+ic("cesta").replace("<svg",'<svg style="width:26px;height:26px;vertical-align:-6px"')+" Cestas para presentear</h3><p>Cestas exclusivas com pronta entrega para retirada. Monte a sua pelo WhatsApp e surpreenda quem você ama.</p>"+
+ '<div style="height:12px"></div><button class="btn btn-vermelho" onclick="abrirCat(\'cestas\')">Ver cestas</button></div>'+
+ '<div class="card"><h3>Como funciona a encomenda</h3><p>1. Escolha no cardápio e monte sua encomenda.<br>2. Envie pelo WhatsApp e pague <b>50% de sinal</b>.<br>3. Agende a data e <b>retire no local</b> pagando o restante.<br><b>Não fazemos entregas</b> — tudo é retirado fresquinho na padaria.</p></div>'+
+ '<button class="dona-link" onclick="pedirPin()">Área da dona</button>'+
+ '<footer class="rodape">'+esc(LOJA.endereco)+"<br>WhatsApp "+LOJA.whatsFmt+' · <a href="'+LOJA.instaUrl+'" target="_blank" rel="noopener">'+LOJA.insta+"</a><br>Seg–Sáb 6h–22h · Domingos e feriados 7h–15h</footer>";}
+
+function abrirCat(id){catAtiva=id;tela="cardapio";render();window.scrollTo(0,0);}
+function telaCardapio(){
+ const lista=DB.produtos.filter(p=>(catAtiva==="todas"||p.cat===catAtiva)&&
+  (p.nome+" "+p.desc).toLowerCase().includes(busca.toLowerCase()));
+ return '<h2 class="titulo">'+ic("livro")+"Cardápio</h2>"+
+ '<div class="busca">'+ic("busca")+'<input id="busca" placeholder="Buscar: sonho, bolo, pizza..." value="'+esc(busca)+'" oninput="busca=this.value;renderLista()"></div>'+
+ '<div class="chips"><button class="chip'+(catAtiva==="todas"?" ativo":"")+'" onclick="catAtiva=\'todas\';render()">Tudo</button>'+
+ CATS.map(c=>'<button class="chip'+(catAtiva===c.id?" ativo":"")+'" onclick="catAtiva=\''+c.id+'\';render()">'+esc(c.nome)+"</button>").join("")+"</div>"+
+ '<div id="lista">'+listaHTML(lista)+"</div>"+
+ (qtdCarrinho()?'<button class="btn btn-vermelho" onclick="ir(\'encomenda\')">'+ic("sacola")+"Ver encomenda ("+qtdCarrinho()+" itens)</button>":"");}
+function listaHTML(lista){if(!lista.length)return '<div class="card vazio">'+ic("busca")+"<p>Nada encontrado. Tente outra palavra ou fale com a padaria no WhatsApp.</p></div>";
+ let h="",catAtual="";
+ lista.forEach(p=>{if(catAtiva==="todas"&&p.cat!==catAtual){catAtual=p.cat;
+   const c=CATS.find(x=>x.id===catAtual);h+='<h2 class="titulo">'+ic(c.icone)+esc(c.nome)+"</h2>";}
+  h+=itemHTML(p);});
+ if(catAtiva==="natal")h+='<div class="aviso">Cardápio de Natal: encomenda com sinal de 50%, retirada agendada, sem entrega. Imagens ilustrativas.</div>';
+ if(catAtiva==="cestas")h+='<div class="aviso">*Pronta entrega = cesta pronta para retirar na padaria. Não fazemos entregas.</div>';
+ return h;}
+function renderLista(){const el=$("#lista");if(!el)return;
+ const lista=DB.produtos.filter(p=>(catAtiva==="todas"||p.cat===catAtiva)&&
+  (p.nome+" "+p.desc).toLowerCase().includes(busca.toLowerCase()));
+ el.innerHTML=listaHTML(lista);}
+
+function telaEncomenda(){const its=itensCarrinho(),t=totalConhecido();
+ if(!its.length)return '<h2 class="titulo">'+ic("sacola")+"Sua encomenda</h2>"+
+  '<div class="card vazio">'+ic("cesta")+"<p>Sua encomenda está vazia.<br>Escolha pães, doces, bolos ou cestas no cardápio.</p>"+
+  '<div style="height:14px"></div><button class="btn btn-vermelho" onclick="ir(\'cardapio\')">Ver cardápio</button></div>';
+ return '<h2 class="titulo">'+ic("sacola")+"Sua encomenda</h2>"+
+  its.map(({p,q})=>itemHTML(p)).join("")+
+  '<div class="card"><div class="linha"><span>Total dos itens com preço</span><b>'+reais(t)+"</b></div>"+
+  '<div class="linha"><span>Sinal de 50% no pedido</span><b style="color:var(--vermelho2)">'+reais(t/2)+"</b></div>"+
+  '<div class="linha"><span>Restante na retirada</span><b>'+reais(t/2)+"</b></div>"+
+  (temSemPreco()?'<p style="margin-top:10px">Itens marcados “consultar” têm o preço confirmado pela padaria no WhatsApp.</p>':"")+"</div>"+
+  '<div class="card"><h3>Seus dados para retirada</h3>'+
+  '<label>Seu nome</label><input id="f-nome" placeholder="Ex.: Maria Silva" autocomplete="name">'+
+  '<label>Seu WhatsApp</label><input id="f-fone" placeholder="(14) 90000-0000" inputmode="tel" autocomplete="tel">'+
+  '<label>Data de retirada</label><input id="f-data" type="date">'+
+  '<label>Horário de retirada</label><input id="f-hora" type="time">'+
+  '<label>Observação (opcional)</label><textarea id="f-obs" rows="2" placeholder="Ex.: bolo escrito Parabéns, Mãe!"></textarea>'+
+  '<div class="aviso" style="margin-top:14px">Retirada no local: '+esc(LOJA.endereco)+". Não fazemos entregas. Sinal de 50% no pedido e o restante na retirada.</div>"+
+  '<button class="btn btn-vermelho" onclick="enviarEncomenda()">'+ic("whats")+"Enviar encomenda no WhatsApp</button></div>";}
+function enviarEncomenda(){const f={nome:$("#f-nome").value.trim(),fone:$("#f-fone").value.trim(),
+ data:$("#f-data").value?$("#f-data").value.split("-").reverse().join("/"):"",hora:$("#f-hora").value,obs:$("#f-obs").value.trim()};
+ if(!f.nome){abrirModal("<h3>Falta seu nome</h3><p>Preencha seu nome para a padaria separar sua encomenda.</p><div style='height:14px'></div><button class='btn btn-ouro' onclick='fecharModal()'>Voltar</button>");return;}
+ previaWhats(montarMensagem(f),"Prévia da encomenda");}
+
+function telaInfo(){const aberto=abertoAgora();
+ return '<h2 class="titulo">'+ic("pin")+"A padaria</h2>"+
+ '<div class="card"><h3>Big Pão — Padaria e Mercearia</h3><p>“Padaria Big Pão, sua melhor opção.”<br>“Sabor que acolhe” — qualidade, variedade e preços que cabem no seu bolso, com atendimento humanizado, feito de coração.</p></div>'+
+ '<div class="card"><h3>Horários</h3><div class="linha"><span>Segunda a sábado</span><b>06h às 22h</b></div>'+
+ '<div class="linha"><span>Domingos e feriados</span><b>07h às 15h</b></div>'+
+ '<p style="margin-top:10px"><span class="ponto'+(aberto?"":" fechado")+'" style="display:inline-block;vertical-align:middle"></span> '+(aberto?"Aberto agora":"Fechado agora")+"</p></div>"+
+ '<div class="card"><h3>Endereço e contato</h3><p>'+esc(LOJA.endereco)+"<br>WhatsApp para reservas e encomendas: <b>"+LOJA.whatsFmt+"</b></p>"+
+ '<div style="height:12px"></div><button class="btn btn-vermelho" onclick="falarWhats(\'Quero informações sobre encomendas.\')">'+ic("whats")+"Falar no WhatsApp</button>"+
+ '<div style="height:10px"></div><a class="btn btn-claro" href="'+LOJA.instaUrl+'" target="_blank" rel="noopener">'+ic("insta")+"Instagram "+LOJA.insta+"</a></div>"+
+ '<div class="card"><h3>Encomendas</h3><p>Encomende bolos, doces, cestas e sobremesas de Natal pelo WhatsApp com <b>sinal de 50%</b> e <b>retirada agendada</b> no local. <b>Não realizamos entregas.</b> Morango do amor somente por encomenda, produção limitada. Pizza fresquinha toda sexta-feira.</p></div>'+
+ '<button class="btn btn-ouro" onclick="instalar()">'+ic("baixar")+"Instalar amostra</button>"+
+ '<button class="dona-link" onclick="pedirPin()">Área da dona</button>';}
+
+/* ===== Área da dona (PIN) ===== */
+function pedirPin(){if(dona){ir("painel");return;}pinDigitado="";
+ abrirModal("<h3>Área da dona</h3><p>Digite o PIN para entrar na gestão. Na amostra, o PIN é <b>1234</b> (depois você troca).</p>"+
+ '<div class="pin-pontos" id="pin-pontos"></div><div class="pin-teclas">'+
+ [1,2,3,4,5,6,7,8,9,"C",0,"⌫"].map(n=>'<button onclick="teclaPin(\''+n+'\')">'+n+"</button>").join("")+
+ "</div>");}
+function teclaPin(n){if(n==="C")pinDigitado="";else if(n==="⌫")pinDigitado=pinDigitado.slice(0,-1);
+ else if(pinDigitado.length<4)pinDigitado+=n;
+ const el=$("#pin-pontos");if(el)el.textContent="●".repeat(pinDigitado.length);
+ if(pinDigitado.length===4){if(pinDigitado===DB.pin){dona=true;fecharModal();ir("painel");}
+  else{pinDigitado="";if(el)el.textContent="PIN errado";}}}
+function bloquear(){dona=false;ir("inicio");}
+
+function somaFinanceiro(){const e=DB.financeiro.filter(f=>f.tipo==="entrada").reduce((s,f)=>s+f.valor,0);
+ const s=DB.financeiro.filter(f=>f.tipo==="saida").reduce((s,f)=>s+f.valor,0);return{entradas:e,saidas:s,saldo:e-s};}
+function telaPainel(){const f=somaFinanceiro();
+ const novas=DB.encomendas.filter(e=>e.status==="Nova").length;
+ const baixo=DB.estoque.filter(i=>i.qtd<i.min).length;
+ return '<h2 class="titulo">'+ic("grafico")+"Painel da dona</h2>"+
+ '<div class="aviso">Amostra: você pode mexer em tudo para testar, mas os dados não ficam salvos. Na versão completa, tudo salva no aparelho.</div>'+
+ '<div class="kpis"><div class="kpi"><small>Encomendas novas</small><b>'+novas+'</b></div>'+
+ '<div class="kpi"><small>Clientes</small><b>'+DB.clientes.length+'</b></div>'+
+ '<div class="kpi"><small>Saldo (exemplos)</small><b>'+reais(f.saldo)+'</b></div>'+
+ '<div class="kpi"><small>Estoque baixo</small><b>'+baixo+"</b></div></div>"+
+ '<h2 class="titulo">'+ic("sacola")+"Últimas encomendas</h2>"+
+ (DB.encomendas.length?DB.encomendas.slice(-3).reverse().map(encHTML).join(""):'<div class="card vazio"><p>Nenhuma encomenda ainda.</p></div>')+
+ '<button class="btn btn-claro" onclick="bloquear()">'+ic("cadeado")+"Bloquear e voltar para a loja</button>";}
+function encHTML(e){return '<div class="card"><div class="flex"><h3 style="flex:1">'+esc(e.cliente)+'</h3><span class="status">'+esc(e.status)+"</span></div>"+
+ "<p>"+esc(e.itens)+"<br>Retirada: "+esc(e.retirada)+" · "+esc(e.fone)+(e.valor?"<br>Valor: <b>"+reais(e.valor)+"</b> · Sinal 50%: <b>"+reais(e.valor/2)+"</b>":"")+"</p>"+
+ '<div class="flex" style="margin-top:12px"><select class="status-sel" onchange="mudarStatus('+e.id+',this.value)">'+
+ ["Nova","Sinal recebido","Em produção","Pronta para retirada","Retirada","Cancelada"].map(s=>'<option'+(s===e.status?" selected":"")+">"+s+"</option>").join("")+"</select>"+
+ '<button class="mini ouro" onclick="avisarCliente('+e.id+')">Avisar no WhatsApp</button>'+
+ '<button class="mini claro" onclick="excluirItem(\'encomendas\','+e.id+')">Excluir</button></div></div>';}
+function mudarStatus(id,s){const e=DB.encomendas.find(x=>x.id===id);if(e)e.status=s;salvar();render();}
+function avisarCliente(id){const e=DB.encomendas.find(x=>x.id===id);if(!e)return;
+ previaWhats("Olá, "+e.cliente.replace(/^Exemplo: /,"")+"! Aqui é da Padaria Big Pão. Sua encomenda ("+e.itens+") está: "+e.status+". Retirada: "+e.retirada+". Obrigado!","Avisar cliente");}
+function excluirItem(col,id){DB[col]=DB[col].filter(x=>x.id!==id);salvar();render();}
+function telaEncomendas(){return '<h2 class="titulo">'+ic("sacola")+"Encomendas</h2>"+
+ (DB.encomendas.length?DB.encomendas.slice().reverse().map(encHTML).join(""):
+ '<div class="card vazio">'+ic("sacola")+"<p>Nenhuma encomenda ainda. Quando o cliente enviar pelo aplicativo, ela aparece aqui.</p></div>");}
+function telaClientes(){return '<h2 class="titulo">'+ic("pessoas")+"Clientes</h2>"+
+ (DB.clientes.length?DB.clientes.map(c=>'<div class="card"><h3>'+esc(c.nome)+"</h3><p>"+esc(c.fone)+(c.obs?"<br>"+esc(c.obs):"")+"</p>"+
+ '<div class="flex" style="margin-top:10px"><button class="mini ouro" onclick="previaWhats(\'Olá, '+esc(c.nome.replace(/^Exemplo: /,""))+'! Aqui é da Padaria Big Pão.\',\'Mensagem para cliente\')">WhatsApp</button>'+
+ '<button class="mini claro" onclick="excluirItem(\'clientes\','+c.id+')">Excluir</button></div></div>').join(""):
+ '<div class="card vazio">'+ic("pessoas")+"<p>Nenhum cliente cadastrado ainda.</p></div>")+
+ '<div class="card"><h3>Novo cliente</h3><label>Nome</label><input id="c-nome" placeholder="Nome do cliente">'+
+ '<label>WhatsApp</label><input id="c-fone" placeholder="(14) 90000-0000" inputmode="tel">'+
+ '<label>Observação</label><input id="c-obs" placeholder="Ex.: encomenda bolo todo mês">'+
+ '<div style="height:14px"></div><button class="btn btn-vermelho" onclick="novoCliente()">Cadastrar cliente</button></div>';}
+function novoCliente(){const nome=$("#c-nome").value.trim();if(!nome)return;
+ DB.clientes.push({id:Date.now(),nome,fone:$("#c-fone").value.trim(),obs:$("#c-obs").value.trim()});salvar();render();}
+function telaCardapioDona(){return '<h2 class="titulo">'+ic("livro")+"Cardápio editável</h2>"+
+ '<div class="aviso">Edite o preço ou deixe vazio para “consultar no WhatsApp”. Na amostra, a alteração vale só enquanto testa.</div>'+
+ DB.produtos.map(p=>'<div class="card item"><div class="icone">'+ic(p.icone)+'</div><div class="info"><h3>'+esc(p.nome)+"</h3><p>"+esc((CATS.find(c=>c.id===p.cat)||{}).nome||"")+"</p></div>"+
+ '<div style="width:118px;flex:none"><label style="margin:0 0 4px">Preço R$</label><input inputmode="decimal" placeholder="consultar" value="'+(p.preco?p.preco.toFixed(2).replace(".",","):"")+'" onchange="editarPreco(\''+p.id+'\',this.value)"></div></div>').join("");}
+function editarPreco(id,v){const p=DB.produtos.find(x=>x.id===id);if(!p)return;
+ const n=parseFloat(String(v).replace(".","").replace(",","."));p.preco=isNaN(n)||n<=0?null:n;salvar();}
+function telaEstoque(){return '<h2 class="titulo">'+ic("caixa")+"Estoque</h2>"+
+ (DB.estoque.length?DB.estoque.map(i=>'<div class="card"><div class="flex"><h3 style="flex:1">'+esc(i.item)+"</h3>"+
+ (i.qtd<i.min?'<span class="selo">Estoque baixo</span>':"")+"</div><p>Quantidade: <b>"+i.qtd+"</b> · Mínimo: "+i.min+"</p>"+
+ '<div class="barra"><i style="width:'+Math.min(100,i.min?i.qtd/(i.min*2)*100:100)+'%"></i></div>'+
+ '<div class="qtd"><button class="menos" onclick="mudarEstoque('+i.id+',-1)">−</button><b>'+i.qtd+'</b><button class="mais" onclick="mudarEstoque('+i.id+',1)">+</button>'+
+ '<span class="espaco"></span><button class="mini claro" onclick="excluirItem(\'estoque\','+i.id+')">Excluir</button></div></div>').join(""):
+ '<div class="card vazio">'+ic("caixa")+"<p>Estoque vazio. Cadastre farinha, leite condensado, chocolate...</p></div>")+
+ '<div class="card"><h3>Novo item</h3><label>Item</label><input id="e-item" placeholder="Ex.: Farinha de trigo (kg)">'+
+ '<label>Quantidade</label><input id="e-qtd" type="number" min="0" value="0">'+
+ '<label>Estoque mínimo</label><input id="e-min" type="number" min="0" value="5">'+
+ '<div style="height:14px"></div><button class="btn btn-vermelho" onclick="novoEstoque()">Adicionar ao estoque</button></div>';}
+function mudarEstoque(id,d){const i=DB.estoque.find(x=>x.id===id);if(i)i.qtd=Math.max(0,i.qtd+d);salvar();render();}
+function novoEstoque(){const item=$("#e-item").value.trim();if(!item)return;
+ DB.estoque.push({id:Date.now(),item,qtd:+$("#e-qtd").value||0,min:+$("#e-min").value||0});salvar();render();}
+function telaFinanceiro(){const f=somaFinanceiro();
+ return '<h2 class="titulo">'+ic("dinheiro")+"Financeiro</h2>"+
+ '<div class="kpis"><div class="kpi"><small>Entradas</small><b style="color:#2e7d46">'+reais(f.entradas)+'</b></div>'+
+ '<div class="kpi"><small>Saídas</small><b>'+reais(f.saidas)+'</b></div>'+
+ '<div class="kpi"><small>Saldo</small><b>'+reais(f.saldo)+"</b></div>"+
+ '<div class="kpi"><small>Lançamentos</small><b>'+DB.financeiro.length+"</b></div></div><div style='height:14px'></div>"+
+ (DB.financeiro.length?'<div class="card">'+DB.financeiro.slice().reverse().map(x=>'<div class="linha"><span>'+esc(x.desc)+'</span><b style="color:'+(x.tipo==="entrada"?"#2e7d46":"var(--vermelho2)")+'">'+(x.tipo==="entrada"?"+":"−")+" "+reais(x.valor)+"</b></div>").join("")+"</div>":
+ '<div class="card vazio">'+ic("dinheiro")+"<p>Nenhum lançamento ainda.</p></div>")+
+ '<div class="card"><h3>Novo lançamento</h3><label>Tipo</label><select id="fin-tipo"><option value="entrada">Entrada</option><option value="saida">Saída</option></select>'+
+ '<label>Descrição</label><input id="fin-desc" placeholder="Ex.: sinal de encomenda">'+
+ '<label>Valor R$</label><input id="fin-valor" inputmode="decimal" placeholder="0,00">'+
+ '<div style="height:14px"></div><button class="btn btn-vermelho" onclick="novoFinanceiro()">Lançar</button></div>';}
+function novoFinanceiro(){const desc=$("#fin-desc").value.trim();
+ const valor=parseFloat($("#fin-valor").value.replace(".","").replace(",","."));
+ if(!desc||isNaN(valor)||valor<=0)return;
+ DB.financeiro.push({id:Date.now(),tipo:$("#fin-tipo").value,desc,valor});salvar();render();}
+function telaRelatorios(){const f=somaFinanceiro();
+ const porStatus={};DB.encomendas.forEach(e=>porStatus[e.status]=(porStatus[e.status]||0)+1);
+ const max=Math.max(1,...Object.values(porStatus));
+ return '<h2 class="titulo">'+ic("grafico")+"Relatórios</h2>"+
+ '<div class="card"><h3>Encomendas por situação</h3>'+
+ (DB.encomendas.length?Object.entries(porStatus).map(([s,n])=>"<p><b>"+esc(s)+"</b> — "+n+'</p><div class="barra"><i style="width:'+(n/max*100)+'%"></i></div>').join(""):
+ "<p>Nenhuma encomenda ainda.</p>")+"</div>"+
+ '<div class="card"><h3>Resumo financeiro</h3><div class="linha"><span>Entradas</span><b>'+reais(f.entradas)+'</b></div>'+
+ '<div class="linha"><span>Saídas</span><b>'+reais(f.saidas)+'</b></div>'+
+ '<div class="linha"><span>Saldo</span><b>'+reais(f.saldo)+"</b></div></div>"+
+ '<div class="card"><h3>Cardápio</h3><p>'+DB.produtos.length+" itens em "+CATS.length+" categorias · "+
+ DB.produtos.filter(p=>p.preco).length+" com preço publicado · "+DB.produtos.filter(p=>!p.preco).length+" para consultar no WhatsApp.</p></div>";}
+function telaAjustes(){return '<h2 class="titulo">'+ic("engrenagem")+"Ajustes</h2>"+
+ '<div class="card"><h3>Dados da padaria</h3><p>'+esc(LOJA.nome)+" — "+esc(LOJA.sub)+"<br>"+esc(LOJA.endereco)+"<br>WhatsApp "+LOJA.whatsFmt+" · "+LOJA.insta+"<br>Seg–Sáb 6h–22h · Dom/Feriado 7h–15h</p></div>"+
+ '<div class="card"><h3>Trocar PIN da dona</h3><label>Novo PIN (4 números)</label><input id="novo-pin" inputmode="numeric" maxlength="4" placeholder="1234">'+
+ '<div style="height:12px"></div><button class="btn btn-claro" onclick="trocarPin()">Salvar PIN</button></div>'+
+ '<div class="card"><h3>Backup</h3><p>Baixe uma cópia dos dados ou restaure de um arquivo.</p><div style="height:12px"></div>'+
+ '<button class="btn btn-ouro" onclick="exportarBackup()">'+ic("baixar")+"Exportar backup</button>"+
+ '<label>Importar backup</label><input type="file" accept=".json,application/json" onchange="importarBackup(this)"></div>'+
+ '<div class="card"><h3>Exemplos</h3><p>Os registros marcados como exemplo servem para testar. Apague quando for usar de verdade.</p><div style="height:12px"></div>'+
+ '<button class="btn btn-vermelho" onclick="apagarExemplos()">Apagar exemplos</button></div>'+
+ '<button class="btn btn-claro" onclick="bloquear()">'+ic("cadeado")+"Bloquear área da dona</button>";}
+function trocarPin(){const v=$("#novo-pin").value.trim();
+ if(!/^\d{4}$/.test(v)){abrirModal("<h3>PIN inválido</h3><p>Digite exatamente 4 números.</p><div style='height:14px'></div><button class='btn btn-ouro' onclick='fecharModal()'>Voltar</button>");return;}
+ DB.pin=v;salvar();abrirModal("<h3>PIN trocado</h3><p>Na amostra, vale só enquanto testa. Na versão completa, fica salvo.</p><div style='height:14px'></div><button class='btn btn-ouro' onclick='fecharModal()'>Entendi</button>");}
+function exportarBackup(){const blob=new Blob([JSON.stringify(DB,null,2)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="big-pao-backup.json";a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
+function importarBackup(input){const arq=input.files&&input.files[0];if(!arq)return;
+ arq.text().then(t=>{try{const d=JSON.parse(t);if(d&&d.produtos){DB=d;salvar();render();}}catch(e){}});}
+function apagarExemplos(){["encomendas","clientes","estoque","financeiro"].forEach(col=>{
+ DB[col]=DB[col].filter(x=>!x.exemplo);});DB.exemplos=false;salvar();render();}
+
+/* ===== Navegação ===== */
+const NAV_CLIENTE=[["inicio","Início","casa"],["cardapio","Cardápio","livro"],["encomenda","Encomenda","sacola"],["info","A padaria","pin"]];
+const NAV_DONA=[["painel","Painel","grafico"],["encomendas","Encomendas","sacola"],["clientes","Clientes","pessoas"],
+ ["cardapio-dona","Cardápio","livro"],["estoque","Estoque","caixa"],["financeiro","Financeiro","dinheiro"],
+ ["relatorios","Relatórios","estrela"],["ajustes","Ajustes","engrenagem"]];
+function ir(t){tela=t;render();window.scrollTo(0,0);}
+function renderNav(){const itens=dona?NAV_DONA:NAV_CLIENTE;
+ $("#nav").innerHTML=itens.map(([id,nome,icone])=>'<button class="'+(tela===id?"ativo":"")+'" onclick="ir(\''+id+'\')">'+ic(icone)+nome+
+ (id==="encomenda"&&qtdCarrinho()?'<span class="badge">'+qtdCarrinho()+"</span>":"")+"</button>").join("");}
+function render(){const telas={inicio:telaInicio,cardapio:telaCardapio,encomenda:telaEncomenda,info:telaInfo,
+ painel:telaPainel,encomendas:telaEncomendas,clientes:telaClientes,"cardapio-dona":telaCardapioDona,
+ estoque:telaEstoque,financeiro:telaFinanceiro,relatorios:telaRelatorios,ajustes:telaAjustes};
+ if(!dona&&NAV_DONA.some(([id])=>id===tela))tela="inicio";
+ $("#app").innerHTML=(telas[tela]||telaInicio)();renderNav();}
+render();
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}
+</script>
+</body>
+</html>
