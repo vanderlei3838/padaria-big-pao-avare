@@ -871,7 +871,29 @@ function render(){const telas={inicio:telaInicio,cardapio:telaCardapio,encomenda
  if(!dona&&NAV_DONA.some(([id])=>id===tela))tela="inicio";
  $("#app").innerHTML=(telas[tela]||telaInicio)();renderNav();}
 render();
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}
+/* Service worker: força atualização e recarrega uma vez quando entra versão nova,
+   para nunca ficar preso numa versão velha em cache no celular. */
+if("serviceWorker" in navigator){
+  let recarregou=false;
+  const tinhaControlador=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{
+    if(recarregou||!tinhaControlador)return; /* primeira instalação não recarrega; atualização sim, uma vez */
+    recarregou=true;location.reload();
+  });
+  window.addEventListener("load",async()=>{
+    try{
+      const reg=await navigator.serviceWorker.register("sw.js",{updateViaCache:"none"});
+      const vigiar=w=>{if(!w)return;w.addEventListener("statechange",()=>{
+        if(w.state==="installed"&&navigator.serviceWorker.controller)w.postMessage("SKIP_WAITING");
+      });};
+      vigiar(reg.installing);vigiar(reg.waiting);
+      if(reg.waiting&&navigator.serviceWorker.controller)reg.waiting.postMessage("SKIP_WAITING");
+      reg.addEventListener("updatefound",()=>vigiar(reg.installing));
+      await reg.update();
+      document.addEventListener("visibilitychange",()=>{if(!document.hidden)reg.update().catch(()=>{});});
+    }catch(_){}
+  });
+}
 </script>
 </body>
 </html>
