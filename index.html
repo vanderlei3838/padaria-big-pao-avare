@@ -72,8 +72,8 @@ h2.titulo svg{width:28px;height:28px}
 .qtd .menos{background:#efe0c2;color:var(--texto);border:2px solid #e3cda3}
 .qtd b{min-width:22px;text-align:center;font-size:1.1rem}
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(29,14,4,.96);backdrop-filter:blur(8px);border-top:2px solid rgba(232,182,76,.5);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
-.nav-in{max-width:560px;margin:0 auto;display:flex;justify-content:space-around}
-.nav button{display:flex;flex-direction:column;align-items:center;gap:2px;color:#d9c49a;font-weight:700;font-size:.78rem;padding:6px 10px;border-radius:14px;position:relative}
+.nav-in{max-width:560px;margin:0 auto;display:flex;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.nav-in::-webkit-scrollbar{display:none}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:2px;color:#d9c49a;font-weight:700;font-size:.78rem;padding:6px 10px;border-radius:14px;position:relative;flex:1 0 76px}
 .nav button svg{width:26px;height:26px}
 .nav button.ativo{color:var(--dourado);background:rgba(232,182,76,.14)}
 .nav .badge{position:absolute;top:0;right:2px;background:var(--vermelho);color:#fff;font-size:.7rem;font-weight:900;border-radius:999px;min-width:20px;height:20px;display:flex;align-items:center;justify-content:center;padding:0 5px}
@@ -107,6 +107,24 @@ h2.titulo svg{width:28px;height:28px}
 select.status-sel{width:auto;padding:8px 10px;border-radius:12px;font-weight:700}
 .barra{height:14px;background:#efe0c2;border-radius:999px;overflow:hidden;margin:6px 0 12px}
 .barra i{display:block;height:100%;background:linear-gradient(90deg,var(--dourado),var(--vermelho));border-radius:999px}
+.btn-admin{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin:22px 0 6px;padding:18px;border-radius:22px;background:linear-gradient(135deg,#4a2712,#2a1508 60%,#571b0d);border:2.5px solid var(--dourado);color:var(--bege);box-shadow:0 14px 34px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.18)}
+.btn-admin:active{transform:scale(.985)}
+.btn-admin .admin-icone{width:62px;height:62px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6cf7a,var(--dourado2));display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(232,182,76,.45),inset 0 0 0 2px #fff3d6}
+.btn-admin .admin-icone svg{width:38px;height:38px}
+.btn-admin b{font-size:1.22rem;display:block;color:#fff}
+.btn-admin small{display:block;color:#ecd9ae;font-weight:600;margin-top:3px;line-height:1.35}
+.btn-admin .seta{margin-left:auto;font-size:1.8rem;color:var(--dourado);font-weight:900}
+.admin-grade{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.admin-card{background:linear-gradient(180deg,var(--bege2),var(--bege));color:var(--texto);border-radius:20px;padding:16px 12px;text-align:center;box-shadow:0 10px 24px rgba(0,0,0,.35);border:1.5px solid #e8d3ab}
+.admin-card .icone{width:58px;height:58px;margin:0 auto 9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#5a3418,#2a1508);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 2px var(--dourado)}
+.admin-card .icone svg{width:34px;height:34px}
+.admin-card b{display:block;font-size:1rem}
+.admin-card small{display:block;color:var(--suave);font-weight:600;margin-top:3px;font-size:.82rem;line-height:1.3}
+.grafico-semana{display:flex;align-items:flex-end;gap:8px;min-height:150px;padding-top:8px}
+.grafico-semana .coluna{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;min-width:0}
+.grafico-semana .coluna i{display:block;width:100%;max-width:38px;border-radius:9px 9px 3px 3px;background:linear-gradient(180deg,var(--dourado),var(--vermelho))}
+.grafico-semana .coluna small{font-size:.68rem;font-weight:800;color:var(--suave);white-space:nowrap}
+.grafico-semana .coluna b{font-size:.85rem;color:var(--texto)}
 @media(max-width:380px){.logo-nome{font-size:2.7rem}.grade{grid-template-columns:1fr 1fr}}
 </style>
 </head>
@@ -120,7 +138,7 @@ select.status-sel{width:auto;padding:8px 10px;border-radius:12px;font-weight:700
 /* ===== Big Pão — Padaria e Mercearia (amostra travada) ===== */
 const LOJA={nome:"Big Pão",sub:"Padaria e Mercearia",whats:"5514996874016",whatsFmt:"(14) 99687-4016",
  endereco:"Rua Alaíde Cláudio, Jardim Tropical, Avaré/SP",insta:"@padaria_bigpao10",
- instaUrl:"https://www.instagram.com/padaria_bigpao10/"};
+ instaUrl:"https://www.instagram.com/padaria_bigpao10/",horarioSemana:"06h às 22h",horarioDom:"07h às 15h"};
 const reais=v=>"R$ "+v.toFixed(2).replace(".",",");
 
 /* Ícones desenhados (SVG colorido) */
@@ -150,6 +168,11 @@ const I={
  engrenagem:'<svg viewBox="0 0 48 48"><path d="M24 6l3 6 7-2 1 7 7 2-3 6 5 5-6 4 1 7-7-1-4 6-5-5-7 2-1-7-7-2 3-6-5-5 6-4-1-7 7 1z" fill="#e8b64c"/><circle cx="24" cy="24" r="7" fill="#2a1508"/></svg>',
  baixar:'<svg viewBox="0 0 48 48"><path d="M24 6v24M14 21l10 10 10-10" fill="none" stroke="#3a2110" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 40h32" stroke="#3a2110" stroke-width="4.4" stroke-linecap="round"/></svg>',
  check:'<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="#2e9e57"/><path d="M15 25l6 6 12-13" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ admin:'<svg viewBox="0 0 48 48"><path d="M24 4l16 6v12c0 11-7 18-16 22C15 40 8 33 8 22V10z" fill="#d81e1e"/><path d="M24 8l12 4.5V22c0 8.6-5.2 14.3-12 17.6C17.2 36.3 12 30.6 12 22V12.5z" fill="#a80f0f"/><path d="M15 20l4-6 5 5 5-5 4 6-2 8H17z" fill="#f6c15c"/><rect x="17" y="30" width="14" height="3.4" rx="1.7" fill="#e8b64c"/></svg>',
+ forno:'<svg viewBox="0 0 48 48"><rect x="7" y="10" width="34" height="32" rx="5" fill="#8a4b1d"/><rect x="12" y="20" width="24" height="16" rx="3" fill="#2a1508"/><path d="M15 33c3-6 6-9 9-9s6 3 9 9z" fill="#f6c15c"/><path d="M20 29l2.5 2.5M27 28l2.5 2.5" stroke="#fff3d6" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="15" r="2.2" fill="#f6c15c"/><circle cx="24" cy="15" r="2.2" fill="#d81e1e"/><circle cx="33" cy="15" r="2.2" fill="#f6c15c"/></svg>',
+ caminhao:'<svg viewBox="0 0 48 48"><rect x="4" y="12" width="24" height="20" rx="3" fill="#e8b64c"/><path d="M28 20h8l8 8v4H28z" fill="#d81e1e"/><path d="M31 23h4l5 5h-9z" fill="#f7ead2"/><circle cx="13" cy="36" r="5" fill="#2a1508"/><circle cx="13" cy="36" r="2" fill="#f6c15c"/><circle cx="36" cy="36" r="5" fill="#2a1508"/><circle cx="36" cy="36" r="2" fill="#f6c15c"/><path d="M9 20h14M9 26h10" stroke="#8a5a08" stroke-width="3" stroke-linecap="round"/></svg>',
+ cracha:'<svg viewBox="0 0 48 48"><rect x="11" y="8" width="26" height="34" rx="5" fill="#f7ead2"/><rect x="11" y="8" width="26" height="9" rx="4" fill="#d81e1e"/><circle cx="24" cy="25" r="6" fill="#f6c15c"/><path d="M15 39c1.5-5 5-7 9-7s7.5 2 9 7z" fill="#8a4b1d"/><circle cx="24" cy="12.5" r="2.4" fill="#fff"/></svg>',
+ cupom:'<svg viewBox="0 0 48 48"><path d="M6 15h36v7a5 5 0 000 10v7H6v-7a5 5 0 000-10z" fill="#d81e1e"/><path d="M30 15v24" stroke="#f7ead2" stroke-width="3" stroke-dasharray="4 4"/><text x="17" y="32" text-anchor="middle" font-size="15" font-weight="900" fill="#fff" font-family="Georgia,serif">%</text><circle cx="37" cy="27" r="3.4" fill="#f6c15c"/></svg>',
  presente:'<svg viewBox="0 0 48 48"><rect x="8" y="19" width="32" height="8" rx="2" fill="#d81e1e"/><rect x="11" y="27" width="26" height="15" rx="2" fill="#a80f0f"/><path d="M24 19v23" stroke="#f6c15c" stroke-width="4"/><path d="M24 19c-7 0-10-3-9-7 1-5 8-4 9 7zm0 0c7 0 10-3 9-7-1-5-8-4-9 7z" fill="#f6c15c"/></svg>'
 };
 const ic=n=>I[n]||I.pao;
@@ -164,7 +187,7 @@ const CATS=[
  {id:"mercearia",nome:"Mercearia",icone:"mercearia",desc:"Tudo em um só lugar"},
  {id:"natal",nome:"Cardápio de Natal",icone:"natal",desc:"Sobremesas com preço"}
 ];
-const P=(id,cat,nome,desc,preco,icone,tag)=>({id,cat,nome,desc,preco,icone:icone||"pao",tag:tag||""});
+const P=(id,cat,nome,desc,preco,icone,tag)=>({id,cat,nome,desc,preco,icone:icone||"pao",tag:tag||"",ativo:true});
 const CATALOGO=[
  P("pao-frances","paes","Pão francês","Sai quentinho toda hora, o queridinho do café da manhã.",null,"pao","Toda hora"),
  P("pao-sovado","paes","Pão sovado","Macio e fofinho, perfeito para o café da tarde.",null),
@@ -219,20 +242,41 @@ const CATALOGO=[
 function estadoInicial(){return{
  produtos:JSON.parse(JSON.stringify(CATALOGO)),
  encomendas:[
-  {id:1,cliente:"Exemplo: Maria Silva",fone:"(14) 90000-0000",itens:"1x Bolo recheado de morango",retirada:"Sábado, 10h",status:"Nova",valor:null,exemplo:true},
-  {id:2,cliente:"Exemplo: João Santos",fone:"(14) 90000-0000",itens:"1x Pudim grande (Natal)",retirada:"24/12, 12h",status:"Sinal recebido",valor:100,exemplo:true}],
+  {id:1,cliente:"Exemplo: Maria Silva",fone:"(14) 90000-0000",itens:"1x Bolo recheado de morango",categoria:"Bolos e Tortas",retirada:"Sábado, 10h",status:"Nova",valor:90,sinalPago:false,exemplo:true},
+  {id:2,cliente:"Exemplo: João Santos",fone:"(14) 90000-0000",itens:"1x Pudim grande (Natal)",categoria:"Cardápio de Natal",retirada:"24/12, 12h",status:"Sinal recebido",valor:100,sinalPago:true,exemplo:true},
+  {id:3,cliente:"Exemplo: Maria Silva",fone:"(14) 90000-0000",itens:"2x Cestas exclusivas para presente",categoria:"Cestas e Presentes",retirada:"Sexta, 17h",status:"Em produção",valor:160,sinalPago:true,exemplo:true}],
  clientes:[
-  {id:1,nome:"Exemplo: Maria Silva",fone:"(14) 90000-0000",obs:"Encomenda bolo todo mês",exemplo:true},
-  {id:2,nome:"Exemplo: João Santos",fone:"(14) 90000-0000",obs:"Cliente da mercearia",exemplo:true}],
+  {id:1,nome:"Exemplo: Maria Silva",fone:"(14) 90000-0000",obs:"Encomenda bolo todo mês",total:420,pedidos:5,exemplo:true},
+  {id:2,nome:"Exemplo: João Santos",fone:"(14) 90000-0000",obs:"Cliente da mercearia",total:260,pedidos:8,exemplo:true}],
  estoque:[
-  {id:1,item:"Exemplo: Farinha de trigo (kg)",qtd:40,min:15,exemplo:true},
-  {id:2,item:"Exemplo: Leite condensado (lata)",qtd:8,min:12,exemplo:true},
-  {id:3,item:"Exemplo: Chocolate (kg)",qtd:12,min:5,exemplo:true}],
+  {id:1,item:"Exemplo: Farinha de trigo",qtd:40,min:15,unidade:"kg",fornecedor:"Exemplo: Distribuidora de farinha",exemplo:true},
+  {id:2,item:"Exemplo: Leite condensado",qtd:8,min:12,unidade:"latas",fornecedor:"Exemplo: Atacado de doces",exemplo:true},
+  {id:3,item:"Exemplo: Chocolate",qtd:12,min:5,unidade:"kg",fornecedor:"Exemplo: Atacado de doces",exemplo:true},
+  {id:4,item:"Exemplo: Fermento",qtd:20,min:8,unidade:"un",fornecedor:"",exemplo:true}],
  financeiro:[
-  {id:1,tipo:"entrada",desc:"Exemplo: sinal encomenda Natal",valor:50,exemplo:true},
-  {id:2,tipo:"saida",desc:"Exemplo: compra de farinha",valor:120,exemplo:true},
-  {id:3,tipo:"entrada",desc:"Exemplo: vendas do balcão",valor:340,exemplo:true}],
- pin:"1234",exemplos:true};}
+  {id:1,tipo:"entrada",desc:"Exemplo: sinal encomenda Natal",valor:50,categoria:"Encomendas",dia:"Seg",pago:true,exemplo:true},
+  {id:2,tipo:"saida",desc:"Exemplo: compra de farinha",valor:120,categoria:"Insumos",dia:"Seg",pago:true,exemplo:true},
+  {id:3,tipo:"entrada",desc:"Exemplo: vendas do balcão",valor:340,categoria:"Vendas balcão",dia:"Ter",pago:true,exemplo:true},
+  {id:4,tipo:"entrada",desc:"Exemplo: vendas da mercearia",valor:210,categoria:"Mercearia",dia:"Qua",pago:true,exemplo:true},
+  {id:5,tipo:"entrada",desc:"Exemplo: encomendas de bolo",valor:180,categoria:"Encomendas",dia:"Qui",pago:true,exemplo:true},
+  {id:6,tipo:"saida",desc:"Exemplo: conta de energia",valor:260,categoria:"Contas da loja",dia:"Sex",pago:false,vencimento:"28/12",exemplo:true},
+  {id:7,tipo:"entrada",desc:"Exemplo: pizza de sexta",valor:390,categoria:"Vendas balcão",dia:"Sex",pago:true,exemplo:true},
+  {id:8,tipo:"entrada",desc:"Exemplo: cestas para presente",valor:160,categoria:"Encomendas",dia:"Sáb",pago:false,vencimento:"Sábado",exemplo:true}],
+ producao:[
+  {id:1,item:"Exemplo: Pão francês — fornada das 6h",qtd:200,unidade:"un",hora:"06:00",insumoId:1,insumoQtd:10,status:"Pronta",exemplo:true},
+  {id:2,item:"Exemplo: Pão francês — fornada das 10h",qtd:150,unidade:"un",hora:"10:00",insumoId:1,insumoQtd:8,status:"Em produção",exemplo:true},
+  {id:3,item:"Exemplo: Pão de queijo",qtd:80,unidade:"un",hora:"15:00",insumoId:null,insumoQtd:0,status:"Pendente",exemplo:true},
+  {id:4,item:"Exemplo: Pizza fresquinha de sexta",qtd:30,unidade:"un",hora:"17:00",insumoId:1,insumoQtd:6,status:"Pendente",exemplo:true}],
+ fornecedores:[
+  {id:1,nome:"Exemplo: Distribuidora de farinha",produto:"Farinha de trigo e fermento",fone:"(14) 90000-0000",obs:"Entrega toda terça",exemplo:true},
+  {id:2,nome:"Exemplo: Atacado de doces",produto:"Leite condensado, chocolate e embalagens",fone:"(14) 90000-0000",obs:"Pedido pelo WhatsApp",exemplo:true}],
+ funcionarios:[
+  {id:1,nome:"Exemplo: Balconista",funcao:"Balconista",escala:"Seg–Sáb, 6h às 14h",fone:"(14) 90000-0000",exemplo:true},
+  {id:2,nome:"Exemplo: Padeiro",funcao:"Padeiro(a)",escala:"Seg–Sáb, 5h às 13h",fone:"(14) 90000-0000",exemplo:true},
+  {id:3,nome:"Exemplo: Ajudante geral",funcao:"Ajudante geral",escala:"Seg–Sex, 8h às 17h",fone:"(14) 90000-0000",exemplo:true}],
+ promocoes:[
+  {id:1,nome:"Exemplo: Sexta da Pizza",codigo:"PIZZA10",desconto:"10% na pizza fresquinha de sexta",validade:"Toda sexta-feira",ativo:true,exemplo:true}],
+ config:null,pin:"1234",exemplos:true};}
 let DB=estadoInicial();
 function salvar(){/* AMOSTRA TRAVADA: dados não persistem até a venda fechar */}
 let tela="inicio",catAtiva="todas",busca="",carrinho={},dona=false,pinDigitado="";
@@ -278,7 +322,7 @@ function itemHTML(p){const q=carrinho[p.id]||0;
 function mudarQtd(id,d){carrinho[id]=Math.max(0,(carrinho[id]||0)+d);if(!carrinho[id])delete carrinho[id];render();}
 
 function telaInicio(){const aberto=abertoAgora();
- const destaques=["pao-frances","pizza-sexta","pote-kitkat","cestas"].map(id=>DB.produtos.find(p=>p.id===id)).filter(Boolean);
+ const destaques=["pao-frances","pizza-sexta","pote-kitkat","cestas"].map(id=>DB.produtos.find(p=>p.id===id&&p.ativo!==false)).filter(Boolean);
  return '<header class="hero"><div class="logo-nome">Big Pão</div><div class="logo-sub">Padaria e Mercearia</div>'+
  '<p class="bordao">Padaria Big Pão, <b>sua melhor opção</b>.<br>Sabor que acolhe, feito de coração.</p>'+
  '<div class="aberto"><span class="ponto'+(aberto?"":" fechado")+'"></span>'+(aberto?"Aberto agora":"Fechado agora")+" · Seg–Sáb 6h–22h · Dom/Feriado 7h–15h</div></header>"+
@@ -293,12 +337,12 @@ function telaInicio(){const aberto=abertoAgora();
  '<div class="card"><h3>'+ic("cesta").replace("<svg",'<svg style="width:26px;height:26px;vertical-align:-6px"')+" Cestas para presentear</h3><p>Cestas exclusivas com pronta entrega para retirada. Monte a sua pelo WhatsApp e surpreenda quem você ama.</p>"+
  '<div style="height:12px"></div><button class="btn btn-vermelho" onclick="abrirCat(\'cestas\')">Ver cestas</button></div>'+
  '<div class="card"><h3>Como funciona a encomenda</h3><p>1. Escolha no cardápio e monte sua encomenda.<br>2. Envie pelo WhatsApp e pague <b>50% de sinal</b>.<br>3. Agende a data e <b>retire no local</b> pagando o restante.<br><b>Não fazemos entregas</b> — tudo é retirado fresquinho na padaria.</p></div>'+
- '<button class="dona-link" onclick="pedirPin()">Área da dona</button>'+
+ '<button class="btn-admin" onclick="pedirPin()"><span class="admin-icone">'+ic("admin")+'</span><span><b>Administração</b><small>Gestão completa da padaria: produção, encomendas, clientes, estoque, financeiro e relatórios. Entrar com PIN.</small></span><span class="seta">›</span></button>'+
  '<footer class="rodape">'+esc(LOJA.endereco)+"<br>WhatsApp "+LOJA.whatsFmt+' · <a href="'+LOJA.instaUrl+'" target="_blank" rel="noopener">'+LOJA.insta+"</a><br>Seg–Sáb 6h–22h · Domingos e feriados 7h–15h</footer>";}
 
 function abrirCat(id){catAtiva=id;tela="cardapio";render();window.scrollTo(0,0);}
 function telaCardapio(){
- const lista=DB.produtos.filter(p=>(catAtiva==="todas"||p.cat===catAtiva)&&
+ const lista=DB.produtos.filter(p=>p.ativo!==false&&(catAtiva==="todas"||p.cat===catAtiva)&&
   (p.nome+" "+p.desc).toLowerCase().includes(busca.toLowerCase()));
  return '<h2 class="titulo">'+ic("livro")+"Cardápio</h2>"+
  '<div class="busca">'+ic("busca")+'<input id="busca" placeholder="Buscar: sonho, bolo, pizza..." value="'+esc(busca)+'" oninput="busca=this.value;renderLista()"></div>'+
@@ -315,7 +359,7 @@ function listaHTML(lista){if(!lista.length)return '<div class="card vazio">'+ic(
  if(catAtiva==="cestas")h+='<div class="aviso">*Pronta entrega = cesta pronta para retirar na padaria. Não fazemos entregas.</div>';
  return h;}
 function renderLista(){const el=$("#lista");if(!el)return;
- const lista=DB.produtos.filter(p=>(catAtiva==="todas"||p.cat===catAtiva)&&
+ const lista=DB.produtos.filter(p=>p.ativo!==false&&(catAtiva==="todas"||p.cat===catAtiva)&&
   (p.nome+" "+p.desc).toLowerCase().includes(busca.toLowerCase()));
  el.innerHTML=listaHTML(lista);}
 
@@ -353,11 +397,11 @@ function telaInfo(){const aberto=abertoAgora();
  '<div style="height:10px"></div><a class="btn btn-claro" href="'+LOJA.instaUrl+'" target="_blank" rel="noopener">'+ic("insta")+"Instagram "+LOJA.insta+"</a></div>"+
  '<div class="card"><h3>Encomendas</h3><p>Encomende bolos, doces, cestas e sobremesas de Natal pelo WhatsApp com <b>sinal de 50%</b> e <b>retirada agendada</b> no local. <b>Não realizamos entregas.</b> Morango do amor somente por encomenda, produção limitada. Pizza fresquinha toda sexta-feira.</p></div>'+
  '<button class="btn btn-ouro" onclick="instalar()">'+ic("baixar")+"Instalar amostra</button>"+
- '<button class="dona-link" onclick="pedirPin()">Área da dona</button>';}
+ '<button class="btn-admin" onclick="pedirPin()"><span class="admin-icone">'+ic("admin")+'</span><span><b>Administração</b><small>Gestão completa da padaria: produção, encomendas, clientes, estoque, financeiro e relatórios. Entrar com PIN.</small></span><span class="seta">›</span></button>';}
 
-/* ===== Área da dona (PIN) ===== */
+/* ===== Administração (PIN) ===== */
 function pedirPin(){if(dona){ir("painel");return;}pinDigitado="";
- abrirModal("<h3>Área da dona</h3><p>Digite o PIN para entrar na gestão. Na amostra, o PIN é <b>1234</b> (depois você troca).</p>"+
+ abrirModal("<h3>Administração</h3><p>Digite o PIN para entrar na gestão completa da padaria. Na amostra, o PIN é <b>1234</b> (depois você troca).</p>"+
  '<div class="pin-pontos" id="pin-pontos"></div><div class="pin-teclas">'+
  [1,2,3,4,5,6,7,8,9,"C",0,"⌫"].map(n=>'<button onclick="teclaPin(\''+n+'\')">'+n+"</button>").join("")+
  "</div>");}
@@ -373,7 +417,7 @@ function somaFinanceiro(){const e=DB.financeiro.filter(f=>f.tipo==="entrada").re
 function telaPainel(){const f=somaFinanceiro();
  const novas=DB.encomendas.filter(e=>e.status==="Nova").length;
  const baixo=DB.estoque.filter(i=>i.qtd<i.min).length;
- return '<h2 class="titulo">'+ic("grafico")+"Painel da dona</h2>"+
+ return '<h2 class="titulo">'+ic("grafico")+"Painel de administração</h2>"+
  '<div class="aviso">Amostra: você pode mexer em tudo para testar, mas os dados não ficam salvos. Na versão completa, tudo salva no aparelho.</div>'+
  '<div class="kpis"><div class="kpi"><small>Encomendas novas</small><b>'+novas+'</b></div>'+
  '<div class="kpi"><small>Clientes</small><b>'+DB.clientes.length+'</b></div>'+
@@ -456,14 +500,14 @@ function telaRelatorios(){const f=somaFinanceiro();
  DB.produtos.filter(p=>p.preco).length+" com preço publicado · "+DB.produtos.filter(p=>!p.preco).length+" para consultar no WhatsApp.</p></div>";}
 function telaAjustes(){return '<h2 class="titulo">'+ic("engrenagem")+"Ajustes</h2>"+
  '<div class="card"><h3>Dados da padaria</h3><p>'+esc(LOJA.nome)+" — "+esc(LOJA.sub)+"<br>"+esc(LOJA.endereco)+"<br>WhatsApp "+LOJA.whatsFmt+" · "+LOJA.insta+"<br>Seg–Sáb 6h–22h · Dom/Feriado 7h–15h</p></div>"+
- '<div class="card"><h3>Trocar PIN da dona</h3><label>Novo PIN (4 números)</label><input id="novo-pin" inputmode="numeric" maxlength="4" placeholder="1234">'+
+ '<div class="card"><h3>Trocar PIN de administração</h3><label>Novo PIN (4 números)</label><input id="novo-pin" inputmode="numeric" maxlength="4" placeholder="1234">'+
  '<div style="height:12px"></div><button class="btn btn-claro" onclick="trocarPin()">Salvar PIN</button></div>'+
  '<div class="card"><h3>Backup</h3><p>Baixe uma cópia dos dados ou restaure de um arquivo.</p><div style="height:12px"></div>'+
  '<button class="btn btn-ouro" onclick="exportarBackup()">'+ic("baixar")+"Exportar backup</button>"+
  '<label>Importar backup</label><input type="file" accept=".json,application/json" onchange="importarBackup(this)"></div>'+
  '<div class="card"><h3>Exemplos</h3><p>Os registros marcados como exemplo servem para testar. Apague quando for usar de verdade.</p><div style="height:12px"></div>'+
  '<button class="btn btn-vermelho" onclick="apagarExemplos()">Apagar exemplos</button></div>'+
- '<button class="btn btn-claro" onclick="bloquear()">'+ic("cadeado")+"Bloquear área da dona</button>";}
+ '<button class="btn btn-claro" onclick="bloquear()">'+ic("cadeado")+"Bloquear administração</button>";}
 function trocarPin(){const v=$("#novo-pin").value.trim();
  if(!/^\d{4}$/.test(v)){abrirModal("<h3>PIN inválido</h3><p>Digite exatamente 4 números.</p><div style='height:14px'></div><button class='btn btn-ouro' onclick='fecharModal()'>Voltar</button>");return;}
  DB.pin=v;salvar();abrirModal("<h3>PIN trocado</h3><p>Na amostra, vale só enquanto testa. Na versão completa, fica salvo.</p><div style='height:14px'></div><button class='btn btn-ouro' onclick='fecharModal()'>Entendi</button>");}
@@ -475,18 +519,322 @@ function importarBackup(input){const arq=input.files&&input.files[0];if(!arq)ret
 function apagarExemplos(){["encomendas","clientes","estoque","financeiro"].forEach(col=>{
  DB[col]=DB[col].filter(x=>!x.exemplo);});DB.exemplos=false;salvar();render();}
 
+
+/* ===== Administração completão (v2) ===== */
+function garantirColecoes(){["encomendas","clientes","estoque","financeiro","producao","fornecedores","funcionarios","promocoes"].forEach(c=>{if(!Array.isArray(DB[c]))DB[c]=[];});
+ DB.produtos.forEach(p=>{if(p.ativo===undefined)p.ativo=true;});}
+garantirColecoes();
+function barraHTML(rotulo,valor,max,texto){return "<p><b>"+esc(rotulo)+"</b> — "+esc(texto)+'</p><div class="barra"><i style="width:'+(max?Math.max(3,valor/max*100):0)+'%"></i></div>';}
+function menuAdminHTML(){const itens=[["producao","Produção / Fornadas","forno","Pão toda hora e pizza de sexta"],["encomendas","Encomendas","sacola","Status, sinal e restante"],["clientes","Clientes","pessoas","Histórico e WhatsApp"],["cardapio-dona","Cardápio","livro","Preço, ativar e novo item"],["estoque","Estoque","caixa","Mínimo, entrada e saída"],["financeiro","Financeiro","dinheiro","Contas e fluxo de caixa"],["fornecedores","Fornecedores","caminhao","Quem abastece a padaria"],["funcionarios","Funcionários","cracha","Equipe e escala"],["promocoes","Promoções","cupom","Cupons e campanhas"],["relatorios","Relatórios","grafico","Vendas e melhores clientes"],["ajustes","Ajustes","engrenagem","Dados, PIN e backup"]];
+ return '<h2 class="titulo">'+ic("admin")+"Administração completa</h2><div class=\"admin-grade\">"+
+ itens.map(([id,nome,icone,desc])=>'<button class="admin-card" onclick="ir(\''+id+'\')"><span class="icone">'+ic(icone)+"</span><b>"+nome+"</b><small>"+desc+"</small></button>").join("")+"</div>";}
+function vendasSemana(){const dias=["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"];
+ return dias.map(d=>({dia:d,valor:DB.financeiro.filter(f=>f.tipo==="entrada"&&f.dia===d).reduce((s,f)=>s+f.valor,0)}));}
+function telaPainel(){garantirColecoes();const f=somaFinanceiro();
+ const novas=DB.encomendas.filter(e=>e.status==="Nova").length;
+ const baixo=DB.estoque.filter(i=>i.qtd<i.min).length;
+ const prodPendente=DB.producao.filter(p=>p.status!=="Pronta").length;
+ const aReceber=DB.financeiro.filter(x=>x.tipo==="entrada"&&!x.pago).reduce((s,x)=>s+x.valor,0)+
+  DB.encomendas.filter(e=>e.valor&&e.status!=="Cancelada").reduce((s,e)=>s+(e.sinalPago?e.valor/2:e.valor),0);
+ const aPagar=DB.financeiro.filter(x=>x.tipo==="saida"&&!x.pago).reduce((s,x)=>s+x.valor,0);
+ const semana=vendasSemana(),maxSemana=Math.max(1,...semana.map(x=>x.valor));
+ const porStatus={};DB.encomendas.forEach(e=>porStatus[e.status]=(porStatus[e.status]||0)+1);
+ const maxStatus=Math.max(1,...Object.values(porStatus));
+ return '<h2 class="titulo">'+ic("admin")+"Painel de administração</h2>"+
+ '<div class="aviso">Administração completa da Big Pão. Na amostra você testa tudo, mas os dados não ficam salvos. Na versão completa, tudo salva no aparelho.</div>'+
+ '<div class="kpis"><div class="kpi"><small>Encomendas novas</small><b>'+novas+'</b></div>'+
+ '<div class="kpi"><small>Produção pendente</small><b>'+prodPendente+'</b></div>'+
+ '<div class="kpi"><small>Saldo do caixa</small><b>'+reais(f.saldo)+'</b></div>'+
+ '<div class="kpi"><small>Estoque baixo</small><b>'+baixo+'</b></div>'+
+ '<div class="kpi"><small>A receber</small><b style="color:#2e7d46">'+reais(aReceber)+'</b></div>'+
+ '<div class="kpi"><small>A pagar</small><b>'+reais(aPagar)+"</b></div></div>"+
+ '<h2 class="titulo">'+ic("grafico")+"Vendas da semana</h2>"+
+ '<div class="card"><div class="grafico-semana">'+semana.map(x=>'<div class="coluna"><small>'+(x.valor?reais(x.valor):"")+'</small><i style="height:'+Math.max(4,x.valor/maxSemana*110)+'px"></i><b>'+x.dia+"</b></div>").join("")+"</div></div>"+
+ '<h2 class="titulo">'+ic("sacola")+"Encomendas por status</h2>"+
+ '<div class="card">'+(DB.encomendas.length?Object.entries(porStatus).map(([s,n])=>barraHTML(s,n,maxStatus,n+" encomenda(s)")).join(""):"<p>Nenhuma encomenda ainda.</p>")+"</div>"+
+ menuAdminHTML()+
+ '<h2 class="titulo">'+ic("sacola")+"Últimas encomendas</h2>"+
+ (DB.encomendas.length?DB.encomendas.slice(-3).reverse().map(encHTML).join(""):'<div class="card vazio"><p>Nenhuma encomenda ainda.</p></div>')+
+ '<button class="btn btn-claro" onclick="bloquear()">'+ic("cadeado")+"Bloquear e voltar para a loja</button>";}
+function encHTML(e){const sinal=e.valor?e.valor/2:0,restante=e.valor?(e.sinalPago?e.valor/2:e.valor):0;
+ return '<div class="card"><div class="flex"><h3 style="flex:1">'+esc(e.cliente)+'</h3><span class="status">'+esc(e.status)+"</span></div>"+
+ "<p>"+esc(e.itens)+"<br>Retirada: "+esc(e.retirada)+" · "+esc(e.fone)+
+ (e.valor?"<br>Valor total: <b>"+reais(e.valor)+"</b><br>Sinal de 50%: <b>"+reais(sinal)+"</b> — "+(e.sinalPago?"pago ✓":"aguardando")+"<br>Restante a receber: <b>"+reais(restante)+"</b>":"<br>Valor a confirmar no WhatsApp")+"</p>"+
+ '<div class="flex" style="margin-top:12px"><select class="status-sel" onchange="mudarStatus('+e.id+',this.value)">'+
+ ["Nova","Sinal recebido","Em produção","Pronta para retirada","Retirada","Cancelada"].map(s=>'<option'+(s===e.status?" selected":"")+">"+s+"</option>").join("")+"</select>"+
+ '<button class="mini ouro" onclick="alternarSinal('+e.id+')">'+(e.sinalPago?"Desmarcar sinal":"Marcar sinal pago")+"</button>"+
+ '<button class="mini ouro" onclick="avisarCliente('+e.id+')">Avisar no WhatsApp</button>'+
+ '<button class="mini claro" onclick="excluirItem(\'encomendas\','+e.id+')">Excluir</button></div></div>';}
+function alternarSinal(id){const e=DB.encomendas.find(x=>x.id===id);if(!e)return;e.sinalPago=!e.sinalPago;
+ if(e.sinalPago&&e.status==="Nova")e.status="Sinal recebido";salvar();render();}
+function telaEncomendas(){garantirColecoes();
+ const total=DB.encomendas.filter(e=>e.valor&&e.status!=="Cancelada").reduce((s,e)=>s+e.valor,0);
+ const sinais=DB.encomendas.filter(e=>e.valor&&e.sinalPago).reduce((s,e)=>s+e.valor/2,0);
+ return '<h2 class="titulo">'+ic("sacola")+"Encomendas</h2>"+
+ '<div class="kpis"><div class="kpi"><small>Total encomendado</small><b>'+reais(total)+'</b></div>'+
+ '<div class="kpi"><small>Sinais recebidos</small><b style="color:#2e7d46">'+reais(sinais)+"</b></div></div><div style='height:14px'></div>"+
+ (DB.encomendas.length?DB.encomendas.slice().reverse().map(encHTML).join(""):
+ '<div class="card vazio">'+ic("sacola")+"<p>Nenhuma encomenda ainda. Quando o cliente enviar pelo aplicativo, ela aparece aqui.</p></div>")+
+ '<div class="card"><h3>Nova encomenda manual</h3><label>Cliente</label><input id="enc-cliente" placeholder="Nome do cliente">'+
+ '<label>WhatsApp</label><input id="enc-fone" placeholder="(14) 90000-0000" inputmode="tel">'+
+ '<label>Itens</label><input id="enc-itens" placeholder="Ex.: 1x Bolo recheado de chocolate">'+
+ '<label>Categoria</label><select id="enc-cat">'+CATS.map(c=>'<option value="'+esc(c.nome)+'">'+esc(c.nome)+"</option>").join("")+"</select>"+
+ '<label>Valor total R$ (se já souber)</label><input id="enc-valor" inputmode="decimal" placeholder="0,00">'+
+ '<label>Retirada</label><input id="enc-retirada" placeholder="Ex.: Sábado, 10h">'+
+ '<div style="height:14px"></div><button class="btn btn-vermelho" onclick="novaEncomenda()">Cadastrar encomenda</button></div>';}
+function novaEncomenda(){const cliente=$("#enc-cliente").value.trim();if(!cliente)return;
+ const v=parseFloat($("#enc-valor").value.replace(".","").replace(",","."));
+ DB.encomendas.push({id:Date.now(),cliente,fone:$("#enc-fone").value.trim(),itens:$("#enc-itens").value.trim()||"A definir",
+ categoria:$("#enc-cat").value,retirada:$("#enc-retirada").value.trim()||"A combinar",status:"Nova",
+ valor:isNaN(v)||v<=0?null:v,sinalPago:false});salvar();render();}
+
+/* Produção / fornadas */
+function prodHTML(p){const ins=p.insumoId?DB.estoque.find(i=>i.id===p.insumoId):null;
+ return '<div class="card"><div class="flex"><h3 style="flex:1">'+esc(p.item)+'</h3><span class="status">'+esc(p.status)+"</span></div>"+
+ "<p>Quantidade: <b>"+p.qtd+" "+esc(p.unidade||"un")+"</b> · Horário: <b>"+esc(p.hora||"a definir")+"</b>"+
+ (ins?"<br>Baixa de insumo ao concluir: "+p.insumoQtd+" de "+esc(ins.item.replace(/^Exemplo: /,"")):"")+"</p>"+
+ '<div class="flex" style="margin-top:12px"><select class="status-sel" onchange="mudarProducao('+p.id+',this.value)">'+
+ ["Pendente","Em produção","Pronta"].map(s=>'<option'+(s===p.status?" selected":"")+">"+s+"</option>").join("")+"</select>"+
+ (p.status!=="Pronta"?'<button class="mini ouro" onclick="concluirProducao('+p.id+')">Concluir e baixar insumos</button>':"")+
+ '<button class="mini claro" onclick="excluirItem(\'producao\','+p.id+')">Excluir</button></div></div>';}
+function telaProducao(){garantirColecoes();const hoje=new Date().getDay();
+ return '<h2 class="titulo">'+ic("forno")+"Produção e fornadas do dia</h2>"+
+ '<div class="aviso">Pão francês sai quentinho toda hora. '+(hoje===5?"Hoje é <b>sexta-feira: dia da pizza fresquinha!</b>":"Pizza fresquinha toda <b>sexta-feira</b>.")+" Ao concluir uma fornada, o insumo baixa do estoque.</div>"+
+ (DB.producao.length?DB.producao.map(prodHTML).join(""):
+ '<div class="card vazio">'+ic("forno")+"<p>Nenhuma fornada programada. Monte a produção do dia abaixo.</p></div>")+
+ '<div class="card"><h3>Nova fornada / produção</h3><label>O que vai produzir</label><input id="prod-item" placeholder="Ex.: Pão francês">'+
+ '<label>Quantidade</label><input id="prod-qtd" type="number" min="1" value="50">'+
+ '<label>Unidade</label><input id="prod-unidade" placeholder="un, kg, formas..." value="un">'+
+ '<label>Horário</label><input id="prod-hora" type="time">'+
+ '<label>Insumo que baixa do estoque</label><select id="prod-insumo"><option value="">Nenhum</option>'+
+ DB.estoque.map(i=>'<option value="'+i.id+'">'+esc(i.item)+"</option>").join("")+"</select>"+
+ '<label>Quantidade do insumo</label><input id="prod-insumo-qtd" type="number" min="0" value="0">'+
+ '<div style="height:14px"></div><button class="btn btn-vermelho" onclick="novaProducao()">Programar produção</button></div>';}
+function novaProducao(){const item=$("#prod-item").value.trim();if(!item)return;
+ DB.producao.push({id:Date.now(),item,qtd:+$("#prod-qtd").value||1,unidade:$("#prod-unidade").value.trim()||"un",
+ hora:$("#prod-hora").value,insumoId:+$("#prod-insumo").value||null,insumoQtd:+$("#prod-insumo-qtd").value||0,status:"Pendente"});
+ salvar();render();}
+function mudarProducao(id,s){const p=DB.producao.find(x=>x.id===id);if(p)p.status=s;salvar();render();}
+function concluirProducao(id){const p=DB.producao.find(x=>x.id===id);if(!p||p.status==="Pronta")return;
+ if(p.insumoId&&p.insumoQtd){const i=DB.estoque.find(x=>x.id===p.insumoId);if(i)i.qtd=Math.max(0,i.qtd-p.insumoQtd);}
+ p.status="Pronta";salvar();render();}
+
+/* Clientes */
+function statsCliente(c){const nome=c.nome.replace(/^Exemplo: /,"");
+ const encs=DB.encomendas.filter(e=>e.cliente.replace(/^Exemplo: /,"")===nome);
+ return{pedidos:(c.pedidos||0)+encs.length,total:(c.total||0)+encs.reduce((s,e)=>s+(e.valor||0),0),encs};}
+function telaClientes(){garantirColecoes();return '<h2 class="titulo">'+ic("pessoas")+"Clientes</h2>"+
+ (DB.clientes.length?DB.clientes.map(c=>{const st=statsCliente(c);
+  return '<div class="card"><h3>'+esc(c.nome)+"</h3><p>"+esc(c.fone)+(c.obs?"<br>"+esc(c.obs):"")+
+  "<br>Pedidos: <b>"+st.pedidos+"</b> · Total comprado: <b>"+reais(st.total)+"</b>"+
+  (st.encs.length?"<br>Histórico: "+st.encs.map(e=>esc(e.itens)+" ("+esc(e.status)+")").join("; "):"")+"</p>"+
+  '<div class="flex" style="margin-top:10px"><button class="mini ouro" onclick="previaWhats(\'Olá, '+esc(c.nome.replace(/^Exemplo: /,""))+'! Aqui é da Padaria Big Pão.\',\'Mensagem para cliente\')">WhatsApp</button>'+
+  '<button class="mini claro" onclick="excluirItem(\'clientes\','+c.id+')">Excluir</button></div></div>';}).join(""):
+ '<div class="card vazio">'+ic("pessoas")+"<p>Nenhum cliente cadastrado ainda.</p></div>")+
+ '<div class="card"><h3>Novo cliente</h3><label>Nome</label><input id="c-nome" placeholder="Nome do cliente">'+
+ '<label>WhatsApp</label><input id="c-fone" placeholder="(14) 90000-0000" inputmode="tel">'+
+ '<label>Observação</label><input id="c-obs" placeholder="Ex.: encomenda bolo todo mês">'+
+ '<div style="height:14px"></div><button class="btn btn-vermelho" onclick="novoCliente()">Cadastrar cliente</button></div>';}
+
+/* Cardápio da dona */
+function telaCardapioDona(){garantirColecoes();return '<h2 class="titulo">'+ic("livro")+"Cardápio editável</h2>"+
+ '<div class="aviso">Edite o preço, ative ou desative o item, ou cadastre um novo. Preço vazio = “consultar no WhatsApp” para o cliente.</div>'+
+ DB.produtos.map(p=>'<div class="card item"><div class="icone">'+ic(p.icone)+'</div><div class="info"><h3>'+esc(p.nome)+"</h3><p>"+
+ esc((CATS.find(c=>c.id===p.cat)||{}).nome||"")+" · "+(p.ativo===false?"<b>Desativado</b>":"Ativo no cardápio")+"</p>"+
+ '<div class="flex" style="margin-top:8px"><button class="mini '+(p.ativo===false?"ouro":"claro")+'" onclick="alternarProduto(\''+p.id+'\')">'+(p.ativo===false?"Ativar":"Desativar")+"</button>"+
+ '<button class="mini claro" onclick="excluirProduto(\''+p.id+'\')">Excluir</button></div></div>'+
+ '<div style="width:118px;flex:none"><label style="margin:0 0 4px">Preço R$</label><input inputmode="decimal" placeholder="consultar" value="'+(p.preco?p.preco.toFixed(2).replace(".",","):"")+'" onchange="editarPreco(\''+p.id+'\',this.value)"></div></div>').join("")+
+ '<div class="card"><h3>Novo item do cardápio</h3><label>Nome</label><input id="np-nome" placeholder="Ex.: Pão de milho">'+
+ '<label>Categoria</label><select id="np-cat">'+CATS.map(c=>'<option value="'+c.id+'">'+esc(c.nome)+"</option>").join("")+"</select>"+
+ '<label>Descrição</label><input id="np-desc" placeholder="Descrição curtinha para o cliente">'+
+ '<label>Preço R$ (vazio = consultar)</label><input id="np-preco" inputmode="decimal" placeholder="0,00">'+
+ '<div style="height:14px"></div><button class="btn btn-vermelho" onclick="novoProduto()">Adicionar ao cardápio</button></div>';}
+function alternarProduto(id){const p=DB.produtos.find(x=>x.id===id);if(p)p.ativo=p.ativo===false;salvar();render();}
+function excluirProduto(id){DB.produtos=DB.produtos.filter(x=>x.id!==id);salvar();render();}
+function novoProduto(){const nome=$("#np-nome").value.trim();if(!nome)return;
+ const cat=$("#np-cat").value;const v=parseFloat($("#np-preco").value.replace(".","").replace(",","."));
+ const c=CATS.find(x=>x.id===cat)||CATS[0];
+ DB.produtos.push({id:"item-"+Date.now(),cat,nome,desc:$("#np-desc").value.trim(),preco:isNaN(v)||v<=0?null:v,icone:c.icone,tag:"Novo",ativo:true});
+ salvar();render();}
+
+/* Estoque */
+function telaEstoque(){garantirColecoes();const baixos=DB.estoque.filter(i=>i.qtd<i.min);
+ return '<h2 class="titulo">'+ic("caixa")+"Estoque</h2>"+
+ (baixos.length?'<div class="aviso">Atenção: '+baixos.length+" item(ns) abaixo do mínimo: "+baixos.map(i=>esc(i.item.replace(/^Exemplo: /,""))).join(", ")+". Hora de pedir ao fornecedor.</div>":"")+
+ (DB.estoque.length?DB.estoque.map(i=>'<div class="card"><div class="flex"><h3 style="flex:1">'+esc(i.item)+"</h3>"+
+ (i.qtd<i.min?'<span class="selo">Estoque baixo</span>':"")+"</div><p>Quantidade: <b>"+i.qtd+" "+esc(i.unidade||"")+"</b> · Mínimo: "+i.min+(i.fornecedor?"<br>Fornecedor: "+esc(i.fornecedor):"")+"</p>"+
+ '<div class="barra"><i style="width:'+Math.min(100,i.min?i.qtd/(i.min*2)*100:100)+'%"></i></div>'+
+ '<div class="qtd"><button class="menos" onclick="mudarEstoque('+i.id+',-1)">−</button><b>'+i.qtd+'</b><button class="mais" onclick="mudarEstoque('+i.id+',1)">+</button>'+
+ '<button class="mini claro" onclick="mudarEstoque('+i.id+',10)">Entrada +10</button>'+
+ '<span class="espaco"></span><button class="mini claro" onclick="excluirItem(\'estoque\','+i.id+')">Excluir</button></div></div>').join(""):
+ '<div class="card vazio">'+ic("caixa")+"<p>Estoque vazio. Cadastre farinha, leite condensado, chocolate...</p></div>")+
+ '<div class="card"><h3>Novo item</h3><label>Item</label><input id="e-item" placeholder="Ex.: Farinha de trigo">'+
+ '<label>Quantidade</label><input id="e-qtd" type="number" min="0" value="0">'+
+ '<label>Unidade</label><input id="e-unidade" placeholder="kg, lata, un, caixa..." value="un">'+
+ '<label>Estoque mínimo</label><input id="e-min" type="number" min="0" value="5">'+
+ '<label>Fornecedor</label><input id="e-fornecedor" placeholder="Nome do fornecedor (opcional)">'+
+ '<div style="height:14px"></div><button class="btn btn-vermelho" onclick="novoEstoque()">Adicionar ao estoque</button></div>';}
+function novoEstoque(){const item=$("#e-item").value.trim();if(!item)return;
+ DB.estoque.push({id:Date.now(),item,qtd:+$("#e-qtd").value||0,unidade:$("#e-unidade").value.trim(),min:+$("#e-min").value||0,fornecedor:$("#e-fornecedor").value.trim()});
+ salvar();render();}
+
+/* Financeiro completo */
+function contasHTML(tipo,titulo){const lista=DB.financeiro.filter(x=>x.tipo===tipo&&!x.pago);
+ return '<div class="card"><h3>'+titulo+"</h3>"+
+ (lista.length?lista.map(x=>'<div class="linha"><span>'+esc(x.desc)+(x.vencimento?"<br><small>Vence: "+esc(x.vencimento)+"</small>":"")+'</span><span><b>'+reais(x.valor)+'</b> <button class="mini ouro" onclick="marcarPago('+x.id+')">'+(tipo==="saida"?"Paguei":"Recebi")+"</button></span></div>").join(""):
+ "<p>Nada pendente aqui. Tudo em dia!</p>")+"</div>";}
+function telaFinanceiro(){garantirColecoes();const f=somaFinanceiro();
+ const aPagar=DB.financeiro.filter(x=>x.tipo==="saida"&&!x.pago).reduce((s,x)=>s+x.valor,0);
+ const aReceber=DB.financeiro.filter(x=>x.tipo==="entrada"&&!x.pago).reduce((s,x)=>s+x.valor,0);
+ const cats={};DB.financeiro.forEach(x=>{const c=x.categoria||"Outros";cats[c]=cats[c]||{e:0,s:0};
+  if(x.tipo==="entrada")cats[c].e+=x.valor;else cats[c].s+=x.valor;});
+ const maxCat=Math.max(1,...Object.values(cats).map(c=>Math.max(c.e,c.s)));
+ return '<h2 class="titulo">'+ic("dinheiro")+"Financeiro completo</h2>"+
+ '<div class="kpis"><div class="kpi"><small>Entradas</small><b style="color:#2e7d46">'+reais(f.entradas)+'</b></div>'+
+ '<div class="kpi"><small>Saídas</small><b>'+reais(f.saidas)+'</b></div>'+
+ '<div class="kpi"><small>Saldo</small><b>'+reais(f.saldo)+'</b></div>'+
+ '<div class="kpi"><small>A pagar / A receber</small><b>'+reais(aPagar)+" / "+reais(aReceber)+"</b></div></div><div style='height:14px'></div>"+
+ contasHTML("saida","Contas a pagar")+contasHTML("entrada","Contas a receber")+
+ '<div class="card"><h3>Fluxo de caixa por categoria</h3>'+
+ (Object.keys(cats).length?Object.entries(cats).map(([c,v])=>barraHTML(c,v.e,maxCat,"entrou "+reais(v.e)+" · saiu "+reais(v.s))).join(""):"<p>Nenhum lançamento ainda.</p>")+"</div>"+
+ (DB.financeiro.length?'<div class="card"><h3>Lançamentos</h3>'+DB.financeiro.slice().reverse().map(x=>'<div class="linha"><span>'+esc(x.desc)+"<br><small>"+esc(x.categoria||"Outros")+(x.dia?" · "+x.dia:"")+" · "+(x.pago?"pago":"pendente")+'</small></span><b style="color:'+(x.tipo==="entrada"?"#2e7d46":"var(--vermelho2)")+'">'+(x.tipo==="entrada"?"+":"−")+" "+reais(x.valor)+"</b></div>").join("")+"</div>":
+ '<div class="card vazio">'+ic("dinheiro")+"<p>Nenhum lançamento ainda.</p></div>")+
+ '<div class="card"><h3>Novo lançamento</h3><label>Tipo</label><select id="fin-tipo"><option value="entrada">Entrada</option><option value="saida">Saída</option></select>'+
+ '<label>Descrição</label><input id="fin-desc" placeholder="Ex.: sinal de encomenda">'+
+ '<label>Categoria</label><select id="fin-cat"><option>Vendas balcão</option><option>Encomendas</option><option>Mercearia</option><option>Insumos</option><option>Fornecedores</option><option>Funcionários</option><option>Contas da loja</option><option>Outros</option></select>'+
+ '<label>Valor R$</label><input id="fin-valor" inputmode="decimal" placeholder="0,00">'+
+ '<label>Vencimento (se for conta)</label><input id="fin-venc" type="date">'+
+ '<label>Situação</label><select id="fin-pago"><option value="1">Já pago/recebido</option><option value="0">Pendente (a pagar/receber)</option></select>'+
+ '<div style="height:14px"></div><button class="btn btn-vermelho" onclick="novoFinanceiro()">Lançar</button></div>';}
+function marcarPago(id){const x=DB.financeiro.find(f=>f.id===id);if(x)x.pago=true;salvar();render();}
+function novoFinanceiro(){const desc=$("#fin-desc").value.trim();
+ const valor=parseFloat($("#fin-valor").value.replace(".","").replace(",","."));
+ if(!desc||isNaN(valor)||valor<=0)return;
+ const dias=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
+ DB.financeiro.push({id:Date.now(),tipo:$("#fin-tipo").value,desc,valor,categoria:$("#fin-cat").value,
+ vencimento:$("#fin-venc").value?$("#fin-venc").value.split("-").reverse().join("/"):"",
+ pago:$("#fin-pago").value==="1",dia:dias[new Date().getDay()]});salvar();render();}
+
+/* Fornecedores, funcionários, promoções */
+function telaFornecedores(){garantirColecoes();return '<h2 class="titulo">'+ic("caminhao")+"Fornecedores</h2>"+
+ (DB.fornecedores.length?DB.fornecedores.map(f=>'<div class="card"><h3>'+esc(f.nome)+"</h3><p>"+esc(f.produto||"")+(f.fone?"<br>"+esc(f.fone):"")+(f.obs?"<br>"+esc(f.obs):"")+"</p>"+
+ '<div class="flex" style="margin-top:10px"><button class="mini ouro" onclick="previaWhats(\'Olá! Aqui é da Padaria Big Pão, quero fazer um pedido.\',\'Mensagem para fornecedor\')">WhatsApp</button>'+
+ '<button class="mini claro" onclick="excluirItem(\'fornecedores\','+f.id+')">Excluir</button></div></div>').join(""):
+ '<div class="card vazio">'+ic("caminhao")+"<p>Nenhum fornecedor cadastrado ainda.</p></div>")+
+ '<div class="card"><h3>Novo fornecedor</h3><label>Nome</label><input id="for-nome" placeholder="Nome do fornecedor">'+
+ '<label>O que fornece</label><input id="for-produto" placeholder="Ex.: farinha, leite, embalagens">'+
+ '<label>WhatsApp</label><input id="for-fone" placeholder="(14) 90000-0000" inputmode="tel">'+
+ '<label>Observação</label><input id="for-obs" placeholder="Ex.: entrega toda terça">'+
+ '<div style="height:14px"></div><button class="btn btn-vermelho" onclick="novoFornecedor()">Cadastrar fornecedor</button></div>';}
+function novoFornecedor(){const nome=$("#for-nome").value.trim();if(!nome)return;
+ DB.fornecedores.push({id:Date.now(),nome,produto:$("#for-produto").value.trim(),fone:$("#for-fone").value.trim(),obs:$("#for-obs").value.trim()});
+ salvar();render();}
+function telaFuncionarios(){garantirColecoes();return '<h2 class="titulo">'+ic("cracha")+"Funcionários e escala</h2>"+
+ (DB.funcionarios.length?DB.funcionarios.map(f=>'<div class="card"><h3>'+esc(f.nome)+'</h3><p><b>'+esc(f.funcao)+"</b><br>Escala: "+esc(f.escala||"a definir")+(f.fone?"<br>"+esc(f.fone):"")+"</p>"+
+ '<div class="flex" style="margin-top:10px"><button class="mini claro" onclick="excluirItem(\'funcionarios\','+f.id+')">Excluir</button></div></div>').join(""):
+ '<div class="card vazio">'+ic("cracha")+"<p>Nenhum funcionário cadastrado ainda.</p></div>")+
+ '<div class="card"><h3>Novo funcionário</h3><label>Nome</label><input id="fun-nome" placeholder="Nome do funcionário">'+
+ '<label>Função</label><select id="fun-funcao"><option>Balconista</option><option>Padeiro(a)</option><option>Confeiteiro(a)</option><option>Ajudante geral</option><option>Caixa</option><option>Gerente</option></select>'+
+ '<label>Escala</label><input id="fun-escala" placeholder="Ex.: Seg–Sáb, 6h às 14h">'+
+ '<label>WhatsApp</label><input id="fun-fone" placeholder="(14) 90000-0000" inputmode="tel">'+
+ '<div style="height:14px"></div><button class="btn btn-vermelho" onclick="novoFuncionario()">Cadastrar funcionário</button></div>';}
+function novoFuncionario(){const nome=$("#fun-nome").value.trim();if(!nome)return;
+ DB.funcionarios.push({id:Date.now(),nome,funcao:$("#fun-funcao").value,escala:$("#fun-escala").value.trim(),fone:$("#fun-fone").value.trim()});
+ salvar();render();}
+function telaPromocoes(){garantirColecoes();return '<h2 class="titulo">'+ic("cupom")+"Promoções e cupons</h2>"+
+ (DB.promocoes.length?DB.promocoes.map(p=>'<div class="card"><div class="flex"><h3 style="flex:1">'+esc(p.nome)+'</h3><span class="status">'+(p.ativo?"Ativa":"Pausada")+"</span></div>"+
+ "<p>Cupom: <b>"+esc(p.codigo)+"</b> · "+esc(p.desconto)+(p.validade?"<br>Validade: "+esc(p.validade):"")+"</p>"+
+ '<div class="flex" style="margin-top:10px"><button class="mini ouro" onclick="alternarPromocao('+p.id+')">'+(p.ativo?"Pausar":"Ativar")+"</button>"+
+ '<button class="mini ouro" onclick="previaWhats(\'Promoção na Big Pão: '+esc(p.nome)+'! Use o cupom '+esc(p.codigo)+'.\',\'Divulgar promoção\')">Divulgar no WhatsApp</button>'+
+ '<button class="mini claro" onclick="excluirItem(\'promocoes\','+p.id+')">Excluir</button></div></div>').join(""):
+ '<div class="card vazio">'+ic("cupom")+"<p>Nenhuma promoção criada ainda.</p></div>")+
+ '<div class="card"><h3>Nova promoção</h3><label>Nome</label><input id="pro-nome" placeholder="Ex.: Sexta da Pizza">'+
+ '<label>Código do cupom</label><input id="pro-codigo" placeholder="Ex.: PIZZA10" style="text-transform:uppercase">'+
+ '<label>Desconto / vantagem</label><input id="pro-desconto" placeholder="Ex.: 10% na pizza de sexta">'+
+ '<label>Validade</label><input id="pro-validade" placeholder="Ex.: até 31/12">'+
+ '<div style="height:14px"></div><button class="btn btn-vermelho" onclick="novaPromocao()">Criar promoção</button></div>';}
+function alternarPromocao(id){const p=DB.promocoes.find(x=>x.id===id);if(p)p.ativo=!p.ativo;salvar();render();}
+function novaPromocao(){const nome=$("#pro-nome").value.trim();if(!nome)return;
+ DB.promocoes.push({id:Date.now(),nome,codigo:($("#pro-codigo").value.trim()||"BIGPAO").toUpperCase(),
+ desconto:$("#pro-desconto").value.trim(),validade:$("#pro-validade").value.trim(),ativo:true});salvar();render();}
+
+/* Relatórios completos */
+function telaRelatorios(){garantirColecoes();const f=somaFinanceiro();
+ const porCat={};DB.encomendas.filter(e=>e.valor).forEach(e=>{const c=e.categoria||"Outros";porCat[c]=(porCat[c]||0)+e.valor;});
+ const maxCat=Math.max(1,...Object.values(porCat));
+ const melhores=DB.clientes.map(c=>({nome:c.nome,total:statsCliente(c).total,pedidos:statsCliente(c).pedidos}))
+  .sort((a,b)=>b.total-a.total).slice(0,5);
+ const maxCli=Math.max(1,...melhores.map(c=>c.total));
+ const pedidos={};DB.encomendas.forEach(e=>{e.itens.split(";").forEach(i=>{const n=i.trim().replace(/^\d+x\s*/,"");if(n)pedidos[n]=(pedidos[n]||0)+1;});});
+ DB.producao.forEach(p=>{pedidos[p.item.replace(/^Exemplo: /,"")]=(pedidos[p.item.replace(/^Exemplo: /,"")]||0)+1;});
+ const topPedidos=Object.entries(pedidos).sort((a,b)=>b[1]-a[1]).slice(0,6);
+ const maxPed=Math.max(1,...topPedidos.map(x=>x[1]));
+ const semana=vendasSemana(),maxSemana=Math.max(1,...semana.map(x=>x.valor));
+ return '<h2 class="titulo">'+ic("grafico")+"Relatórios</h2>"+
+ '<div class="card"><h3>Vendas da semana</h3><div class="grafico-semana">'+
+ semana.map(x=>'<div class="coluna"><small>'+(x.valor?reais(x.valor):"")+'</small><i style="height:'+Math.max(4,x.valor/maxSemana*110)+'px"></i><b>'+x.dia+"</b></div>").join("")+"</div></div>"+
+ '<div class="card"><h3>Vendas por categoria (encomendas)</h3>'+
+ (Object.keys(porCat).length?Object.entries(porCat).map(([c,v])=>barraHTML(c,v,maxCat,reais(v))).join(""):"<p>Sem encomendas com valor ainda.</p>")+"</div>"+
+ '<div class="card"><h3>Melhores clientes</h3>'+
+ (melhores.length?melhores.map(c=>barraHTML(c.nome.replace(/^Exemplo: /,""),c.total,maxCli,reais(c.total)+" · "+c.pedidos+" pedido(s)")).join(""):"<p>Nenhum cliente ainda.</p>")+"</div>"+
+ '<div class="card"><h3>Produtos mais pedidos / produzidos</h3>'+
+ (topPedidos.length?topPedidos.map(([n,q])=>barraHTML(n,q,maxPed,q+" vez(es)")).join(""):"<p>Sem dados ainda.</p>")+"</div>"+
+ '<div class="card"><h3>Resumo financeiro</h3><div class="linha"><span>Entradas</span><b>'+reais(f.entradas)+'</b></div>'+
+ '<div class="linha"><span>Saídas</span><b>'+reais(f.saidas)+'</b></div>'+
+ '<div class="linha"><span>Saldo</span><b>'+reais(f.saldo)+"</b></div></div>"+
+ '<div class="card"><h3>Operação</h3><p>'+DB.produtos.filter(p=>p.ativo!==false).length+" itens ativos no cardápio · "+
+ DB.estoque.filter(i=>i.qtd<i.min).length+" item(ns) com estoque baixo · "+
+ DB.producao.filter(p=>p.status==="Pronta").length+" fornada(s) concluída(s) · "+
+ DB.funcionarios.length+" funcionário(s) · "+DB.fornecedores.length+" fornecedor(es).</p></div>";}
+
+/* Ajustes completos */
+function telaAjustes(){garantirColecoes();return '<h2 class="titulo">'+ic("engrenagem")+"Ajustes</h2>"+
+ '<div class="card"><h3>Dados da padaria</h3>'+
+ '<label>Nome</label><input id="cfg-nome" value="'+esc(LOJA.nome)+'">'+
+ '<label>Endereço</label><input id="cfg-endereco" value="'+esc(LOJA.endereco)+'">'+
+ '<label>WhatsApp</label><input id="cfg-whats" value="'+esc(LOJA.whatsFmt)+'">'+
+ '<label>Instagram</label><input id="cfg-insta" value="'+esc(LOJA.insta)+'">'+
+ '<label>Horário seg–sáb</label><input id="cfg-h-semana" value="'+esc(LOJA.horarioSemana||"06h às 22h")+'">'+
+ '<label>Horário dom/feriado</label><input id="cfg-h-dom" value="'+esc(LOJA.horarioDom||"07h às 15h")+'">'+
+ '<div style="height:14px"></div><button class="btn btn-vermelho" onclick="salvarConfig()">Salvar dados da padaria</button></div>'+
+ '<div class="card"><h3>Trocar PIN de administração</h3><label>Novo PIN (4 números)</label><input id="novo-pin" inputmode="numeric" maxlength="4" placeholder="1234">'+
+ '<div style="height:12px"></div><button class="btn btn-claro" onclick="trocarPin()">Salvar PIN</button></div>'+
+ '<div class="card"><h3>Backup</h3><p>Baixe uma cópia dos dados ou restaure de um arquivo.</p><div style="height:12px"></div>'+
+ '<button class="btn btn-ouro" onclick="exportarBackup()">'+ic("baixar")+"Exportar backup</button>"+
+ '<label>Importar backup</label><input type="file" accept=".json,application/json" onchange="importarBackup(this)"></div>'+
+ '<div class="card"><h3>Exemplos</h3><p>Os registros marcados como exemplo servem para testar a administração. Apague quando for usar de verdade.</p><div style="height:12px"></div>'+
+ '<button class="btn btn-vermelho" onclick="apagarExemplos()">Apagar exemplos</button></div>'+
+ '<button class="btn btn-claro" onclick="bloquear()">'+ic("cadeado")+"Bloquear administração</button>";}
+function salvarConfig(){LOJA.nome=$("#cfg-nome").value.trim()||LOJA.nome;
+ LOJA.endereco=$("#cfg-endereco").value.trim();LOJA.whatsFmt=$("#cfg-whats").value.trim();
+ LOJA.insta=$("#cfg-insta").value.trim();LOJA.horarioSemana=$("#cfg-h-semana").value.trim();
+ LOJA.horarioDom=$("#cfg-h-dom").value.trim();DB.config=Object.assign({},LOJA);salvar();
+ abrirModal("<h3>Dados salvos</h3><p>Na amostra, vale só enquanto testa. Na versão completa, fica salvo no aparelho.</p><div style='height:14px'></div><button class='btn btn-ouro' onclick='fecharModal()'>Entendi</button>");}
+function exportarBackup(){const dados=Object.assign({},DB,{config:Object.assign({},LOJA)});
+ const blob=new Blob([JSON.stringify(dados,null,2)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="big-pao-backup.json";a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
+function importarBackup(input){const arq=input.files&&input.files[0];if(!arq)return;
+ arq.text().then(t=>{try{const d=JSON.parse(t);if(d&&d.produtos){DB=d;if(d.config)Object.assign(LOJA,d.config);garantirColecoes();salvar();render();}}catch(e){}});}
+function apagarExemplos(){garantirColecoes();
+ ["encomendas","clientes","estoque","financeiro","producao","fornecedores","funcionarios","promocoes"].forEach(col=>{
+ DB[col]=DB[col].filter(x=>!x.exemplo);});DB.exemplos=false;salvar();render();}
+
+
 /* ===== Navegação ===== */
 const NAV_CLIENTE=[["inicio","Início","casa"],["cardapio","Cardápio","livro"],["encomenda","Encomenda","sacola"],["info","A padaria","pin"]];
-const NAV_DONA=[["painel","Painel","grafico"],["encomendas","Encomendas","sacola"],["clientes","Clientes","pessoas"],
+const NAV_DONA=[["painel","Painel","admin"],["producao","Produção","forno"],["encomendas","Encomendas","sacola"],["clientes","Clientes","pessoas"],
  ["cardapio-dona","Cardápio","livro"],["estoque","Estoque","caixa"],["financeiro","Financeiro","dinheiro"],
- ["relatorios","Relatórios","estrela"],["ajustes","Ajustes","engrenagem"]];
+ ["fornecedores","Fornecedores","caminhao"],["funcionarios","Funcionários","cracha"],["promocoes","Promoções","cupom"],
+ ["relatorios","Relatórios","grafico"],["ajustes","Ajustes","engrenagem"]];
 function ir(t){tela=t;render();window.scrollTo(0,0);}
 function renderNav(){const itens=dona?NAV_DONA:NAV_CLIENTE;
  $("#nav").innerHTML=itens.map(([id,nome,icone])=>'<button class="'+(tela===id?"ativo":"")+'" onclick="ir(\''+id+'\')">'+ic(icone)+nome+
  (id==="encomenda"&&qtdCarrinho()?'<span class="badge">'+qtdCarrinho()+"</span>":"")+"</button>").join("");}
 function render(){const telas={inicio:telaInicio,cardapio:telaCardapio,encomenda:telaEncomenda,info:telaInfo,
- painel:telaPainel,encomendas:telaEncomendas,clientes:telaClientes,"cardapio-dona":telaCardapioDona,
- estoque:telaEstoque,financeiro:telaFinanceiro,relatorios:telaRelatorios,ajustes:telaAjustes};
+ painel:telaPainel,producao:telaProducao,encomendas:telaEncomendas,clientes:telaClientes,"cardapio-dona":telaCardapioDona,
+ estoque:telaEstoque,financeiro:telaFinanceiro,fornecedores:telaFornecedores,funcionarios:telaFuncionarios,
+ promocoes:telaPromocoes,relatorios:telaRelatorios,ajustes:telaAjustes};
  if(!dona&&NAV_DONA.some(([id])=>id===tela))tela="inicio";
  $("#app").innerHTML=(telas[tela]||telaInicio)();renderNav();}
 render();
