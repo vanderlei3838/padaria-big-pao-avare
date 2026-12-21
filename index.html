@@ -61,6 +61,12 @@ h2.titulo svg{width:28px;height:28px}
 .item{display:flex;gap:14px;align-items:center}
 .item .icone{width:56px;height:56px;flex:none;border-radius:18px;background:radial-gradient(circle at 35% 30%,#5a3418,#2a1508);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 2px var(--dourado)}
 .item .icone svg{width:34px;height:34px}
+.icone{overflow:hidden}
+.icone img{width:100%;height:100%;object-fit:cover;display:block}
+.item .icone.com-foto,.destaque .icone.com-foto{width:86px;height:86px;border-radius:20px}
+.cat .icone.com-foto{width:76px;height:76px}
+.hero-foto{margin:14px auto 4px;max-width:520px;border-radius:22px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.45),inset 0 0 0 2px var(--dourado)}
+.hero-foto img{width:100%;height:210px;object-fit:cover;display:block}
 .item .info{flex:1;min-width:0}
 .item h3{font-size:1.05rem}
 .item p{font-size:.9rem}
@@ -238,6 +244,29 @@ const CATALOGO=[
  P("natal-panetone","natal","Panetone de frutas e chocotone","Clássicos do Natal na Big Pão. Preço: consultar no WhatsApp.",null,"natal")
 ];
 
+/* Fotos reais do Instagram @padaria_bigpao10 (posts deles) */
+const FOTOS={
+ "pao-frances":"pao-frances.jpg","pao-queijo":"cafe-manha.jpg",
+ "enroladinho":"enroladinho.jpg","pizza-sexta":"pizza-sexta.jpg",
+ "sonho-creme":"sonho.jpg","sonho-choco":"bomba-sonho.jpg","mini-sonho":"sonho.jpg",
+ "bomba":"bomba-sonho.jpg","carolina":"doces-donuts-bombas.jpg","donuts":"donuts-mms.jpg",
+ "mini-donuts":"mini-donuts.jpg","cookies":"cookies.jpg",
+ "pote-kitkat":"bolo-no-pote.jpg","pote-branca":"bolo-no-pote.jpg","pudim":"pudim.jpg",
+ "brig-morango":"brigadeiro-morango.jpg","morango-amor":"morango-amor.jpg",
+ "bolo-chocolate":"bolo-calda.jpg","bolo-morango":"bolo-recheado.jpg","bolo-limao":"bolo-fresquinho.jpg",
+ "bolo-prestigio":"bolos-caseiros.jpg","caseiro-churros":"bolos-caseiros.jpg",
+ "caseiro-cenoura":"bolo-fresquinho.jpg","caseiro-choco":"bolo-calda.jpg",
+ "torta-maracuja":"torta-maracuja.jpg","torta-banana":"torta-banana.jpg",
+ "cestas":"cestas.jpg","merc-alimentos":"mercearia.jpg","merc-doces":"donuts-mms.jpg",
+ "natal-manjar-p":"natal-sobremesas.jpg","natal-manjar-g":"natal-sobremesas.jpg",
+ "natal-pao-mel-p":"natal-sobremesas.jpg","natal-pao-mel-g":"natal-sobremesas.jpg",
+ "natal-bombom-uva":"natal-sobremesas.jpg","natal-gelatina":"natal-sobremesas.jpg",
+ "natal-mousse":"natal-sobremesas.jpg","natal-tortinhas":"natal-sobremesas.jpg",
+ "natal-pudim-p":"pudim.jpg","natal-pudim-g":"pudim.jpg","natal-panetone":"panetone.jpg"
+};
+const FOTOS_CAT={"paes":"cafe-manha.jpg","salgados":"pizza-sexta.jpg","doces":"donuts-mms.jpg","bolos":"bolos-caseiros.jpg","cestas":"cestas.jpg","mercearia":"mercearia.jpg","natal":"natal-sobremesas.jpg"};
+function fotoHTML(p){const f=FOTOS[p.id];return f?'<div class="icone com-foto"><img src="assets/fotos/'+f+'" alt="'+esc(p.nome)+' — foto real da Big Pão" loading="lazy"></div>':'<div class="icone">'+ic(p.icone)+'</div>';}
+
 /* Estado (amostra: nada persiste) */
 function estadoInicial(){return{
  produtos:JSON.parse(JSON.stringify(CATALOGO)),
@@ -313,7 +342,7 @@ function previaWhats(msg,titulo){abrirModal("<h3>"+esc(titulo||"Prévia da mensa
 function falarWhats(assunto){previaWhats("Olá, Big Pão! "+assunto,"Falar com a padaria");}
 
 function itemHTML(p){const q=carrinho[p.id]||0;
- return '<div class="card item"><div class="icone">'+ic(p.icone)+'</div><div class="info">'+
+ return '<div class="card item">'+fotoHTML(p)+'<div class="info">'+
  (p.tag?'<span class="selo ouro">'+esc(p.tag)+"</span>":"")+
  "<h3>"+esc(p.nome)+"</h3><p>"+esc(p.desc)+"</p>"+
  (p.preco?'<div class="preco">'+reais(p.preco)+"</div>":'<div class="preco consultar">Consultar no WhatsApp</div>')+
@@ -325,16 +354,16 @@ function telaInicio(){const aberto=abertoAgora();
  const destaques=["pao-frances","pizza-sexta","pote-kitkat","cestas"].map(id=>DB.produtos.find(p=>p.id===id&&p.ativo!==false)).filter(Boolean);
  return '<header class="hero"><div class="logo-nome">Big Pão</div><div class="logo-sub">Padaria e Mercearia</div>'+
  '<p class="bordao">Padaria Big Pão, <b>sua melhor opção</b>.<br>Sabor que acolhe, feito de coração.</p>'+
- '<div class="aberto"><span class="ponto'+(aberto?"":" fechado")+'"></span>'+(aberto?"Aberto agora":"Fechado agora")+" · Seg–Sáb 6h–22h · Dom/Feriado 7h–15h</div></header>"+
+ '<div class="hero-foto"><img src="assets/fotos/bolos-caseiros.jpg" alt="Bolo real da Padaria Big Pão"></div>'+'<div class="aberto"><span class="ponto'+(aberto?"":" fechado")+'"></span>'+(aberto?"Aberto agora":"Fechado agora")+" · Seg–Sáb 6h–22h · Dom/Feriado 7h–15h</div></header>"+
  '<div class="acoes"><button class="btn btn-ouro" onclick="instalar()">'+ic("baixar")+"Instalar amostra</button>"+
  '<button class="btn btn-vermelho" onclick="ir(\'cardapio\')">'+ic("livro")+"Ver cardápio e encomendar</button>"+
  '<button class="btn btn-claro" onclick="falarWhats(\'Quero fazer uma encomenda.\')">'+ic("whats")+"WhatsApp "+LOJA.whatsFmt+"</button></div>"+
  '<h2 class="titulo">'+ic("trigo")+"Nossas categorias</h2>"+
- '<div class="grade">'+CATS.map(c=>'<button class="cat" onclick="abrirCat(\''+c.id+'\')"><span class="icone">'+ic(c.icone)+"</span>"+esc(c.nome)+"<small>"+esc(c.desc)+"</small></button>").join("")+"</div>"+
+ '<div class="grade">'+CATS.map(c=>'<button class="cat" onclick="abrirCat(\''+c.id+'\')">'+(FOTOS_CAT[c.id]?'<span class="icone com-foto"><img src="assets/fotos/'+FOTOS_CAT[c.id]+'" alt="Foto real da Big Pão" loading="lazy"></span>':'<span class="icone">'+ic(c.icone)+"</span>")+esc(c.nome)+"<small>"+esc(c.desc)+"</small></button>").join("")+"</div>"+
  '<h2 class="titulo">'+ic("estrela")+"Queridinhos da casa</h2>"+
- destaques.map(p=>'<div class="card destaque"><div class="icone">'+ic(p.icone)+'</div><div class="info" style="flex:1">'+(p.tag?'<span class="selo">'+esc(p.tag)+"</span>":"")+"<h3>"+esc(p.nome)+"</h3><p>"+esc(p.desc)+"</p></div>"+
+ destaques.map(p=>'<div class="card destaque">'+fotoHTML(p)+'<div class="info" style="flex:1">'+(p.tag?'<span class="selo">'+esc(p.tag)+"</span>":"")+"<h3>"+esc(p.nome)+"</h3><p>"+esc(p.desc)+"</p></div>"+
  '<button class="mini vermelho" onclick="mudarQtd(\''+p.id+'\',1);ir(\'encomenda\')">Pedir</button></div>').join("")+
- '<div class="card"><h3>'+ic("cesta").replace("<svg",'<svg style="width:26px;height:26px;vertical-align:-6px"')+" Cestas para presentear</h3><p>Cestas exclusivas com pronta entrega para retirada. Monte a sua pelo WhatsApp e surpreenda quem você ama.</p>"+
+ '<div class="card"><div class="hero-foto" style="margin:0 0 12px"><img src="assets/fotos/cestas.jpg" alt="Cestas reais da Big Pão" loading="lazy"></div><h3>'+ic("cesta").replace("<svg",'<svg style="width:26px;height:26px;vertical-align:-6px"')+" Cestas para presentear</h3><p>Cestas exclusivas com pronta entrega para retirada. Monte a sua pelo WhatsApp e surpreenda quem você ama.</p>"+
  '<div style="height:12px"></div><button class="btn btn-vermelho" onclick="abrirCat(\'cestas\')">Ver cestas</button></div>'+
  '<div class="card"><h3>Como funciona a encomenda</h3><p>1. Escolha no cardápio e monte sua encomenda.<br>2. Envie pelo WhatsApp e pague <b>50% de sinal</b>.<br>3. Agende a data e <b>retire no local</b> pagando o restante.<br><b>Não fazemos entregas</b> — tudo é retirado fresquinho na padaria.</p></div>'+
  '<button class="btn-admin" onclick="pedirPin()"><span class="admin-icone">'+ic("admin")+'</span><span><b>Administração</b><small>Gestão completa da padaria: produção, encomendas, clientes, estoque, financeiro e relatórios. Entrar com PIN.</small></span><span class="seta">›</span></button>'+
