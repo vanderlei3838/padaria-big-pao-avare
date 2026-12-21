@@ -79,7 +79,10 @@ h2.titulo svg{width:28px;height:28px}
 .qtd b{min-width:22px;text-align:center;font-size:1.1rem}
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(29,14,4,.96);backdrop-filter:blur(8px);border-top:2px solid rgba(232,182,76,.5);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
 .nav-in{max-width:560px;margin:0 auto;display:flex;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.nav-in::-webkit-scrollbar{display:none}
-.nav button{display:flex;flex-direction:column;align-items:center;gap:2px;color:#d9c49a;font-weight:700;font-size:.78rem;padding:6px 10px;border-radius:14px;position:relative;flex:1 0 76px}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:2px;color:#d9c49a;font-weight:700;font-size:.78rem;padding:6px 10px;border-radius:14px;position:relative;flex:1 0 76px;white-space:nowrap}
+.nav-in.cliente{overflow:visible}
+.nav-in.cliente button{flex:1 1 0;min-width:0;padding:6px 1px;font-size:.7rem;letter-spacing:-.2px}
+.nav-in.cliente button svg{width:25px;height:25px}
 .nav button svg{width:26px;height:26px}
 .nav button.ativo{color:var(--dourado);background:rgba(232,182,76,.14)}
 .nav .badge{position:absolute;top:0;right:2px;background:var(--vermelho);color:#fff;font-size:.7rem;font-weight:900;border-radius:999px;min-width:20px;height:20px;display:flex;align-items:center;justify-content:center;padding:0 5px}
@@ -851,14 +854,15 @@ function apagarExemplos(){garantirColecoes();
 
 
 /* ===== Navegação ===== */
-const NAV_CLIENTE=[["inicio","Início","casa"],["cardapio","Cardápio","livro"],["encomenda","Encomenda","sacola"],["info","A padaria","pin"]];
-const NAV_DONA=[["painel","Painel","admin"],["producao","Produção","forno"],["encomendas","Encomendas","sacola"],["clientes","Clientes","pessoas"],
+const NAV_CLIENTE=[["inicio","Início","casa"],["cardapio","Cardápio","livro"],["encomenda","Encomenda","sacola"],["info","A padaria","pin"],["administracao","Administração","admin"]];
+const NAV_DONA=[["painel","Administração","admin"],["producao","Produção","forno"],["encomendas","Encomendas","sacola"],["clientes","Clientes","pessoas"],
  ["cardapio-dona","Cardápio","livro"],["estoque","Estoque","caixa"],["financeiro","Financeiro","dinheiro"],
  ["fornecedores","Fornecedores","caminhao"],["funcionarios","Funcionários","cracha"],["promocoes","Promoções","cupom"],
  ["relatorios","Relatórios","grafico"],["ajustes","Ajustes","engrenagem"]];
 function ir(t){tela=t;render();window.scrollTo(0,0);}
 function renderNav(){const itens=dona?NAV_DONA:NAV_CLIENTE;
- $("#nav").innerHTML=itens.map(([id,nome,icone])=>'<button class="'+(tela===id?"ativo":"")+'" onclick="ir(\''+id+'\')">'+ic(icone)+nome+
+ $("#nav").className="nav-in "+(dona?"admin":"cliente");
+ $("#nav").innerHTML=itens.map(([id,nome,icone])=>'<button class="'+(tela===id?"ativo":"")+'" onclick="'+(id==="administracao"?"pedirPin()":"ir(\'"+id+"\')")+'">'+ic(icone)+nome+
  (id==="encomenda"&&qtdCarrinho()?'<span class="badge">'+qtdCarrinho()+"</span>":"")+"</button>").join("");}
 function render(){const telas={inicio:telaInicio,cardapio:telaCardapio,encomenda:telaEncomenda,info:telaInfo,
  painel:telaPainel,producao:telaProducao,encomendas:telaEncomendas,clientes:telaClientes,"cardapio-dona":telaCardapioDona,
